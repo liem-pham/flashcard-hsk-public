@@ -240,7 +240,7 @@
               <button class="grow" id="btnSwImport">
                 <span class="grow-label">Nhập từ đã lưu từ ô trên</span>
               </button>
-              <p class="note">Từ anh lưu ở app đọc báo được app đọc báo đẩy thẳng vào cơ sở dữ liệu Supabase của app flashcard (bảng flashcard_saved_words) ngay lúc lưu, nên mở app flashcard ở bất kỳ trình duyệt hay máy nào cũng có ngay, không cần dùng chung một trình duyệt; app đang mở cũng tự nhận từ mới trong vòng khoảng một phút. Các từ đó thành thẻ ôn FSRS trong mục “Đọc báo” (ở phần Chọn bài học, ngang hàng với SuperChinese và Từ lớp học), chấm và đồng bộ tiến độ như mọi từ khác. App cũng tự chép thêm các từ đã lưu còn nằm trong trình duyệt này lên cơ sở dữ liệu.</p>
+              <p class="note">Từ anh lưu ở app đọc báo được app đọc báo đẩy thẳng vào cơ sở dữ liệu Supabase của app flashcard (bảng flashcard_saved_words) ngay lúc lưu, nên mở app flashcard ở bất kỳ trình duyệt hay máy nào cũng có ngay, không cần dùng chung một trình duyệt; app đang mở cũng tự nhận từ mới trong vòng khoảng một phút. Ngược lại, xoá một từ bên app đọc báo thì app flashcard cũng tự xoá từ đó theo, ở mọi trình duyệt: app đang mở nhận ra trong vòng khoảng một phút, còn không thì ngay lần mở app kế tiếp, và bản sao của từ trong cơ sở dữ liệu cũng bị xoá để nó không tự quay lại. Các từ đó thành thẻ ôn FSRS trong mục “Đọc báo” (ở phần Chọn bài học, ngang hàng với SuperChinese và Từ lớp học), chấm và đồng bộ tiến độ như mọi từ khác. App cũng tự chép thêm các từ đã lưu còn nằm trong trình duyệt này lên cơ sở dữ liệu.</p>
             </section>
 
             <section class="gsection">
@@ -477,6 +477,8 @@
         pin: false, nghia: false,
         prog: {}, events: [], totalEvents: 0,
         savedWords: [],   /* copies of the news app's saved words, mirrored to flashcard_saved_words */
+        swNewsIds: null,   /* word_ids in the shared "news" rows at the last good pull; a word that vanishes from them was deleted in the news app */
+        swLocalIds: null,   /* word_ids in this browser's news-app saved list at the last import; same deletion signal, for this browser */
         swOff: false   /* true only after an explicit picker deselect of the Đọc báo lesson */
       };
     }
@@ -490,6 +492,8 @@
             if (!store.deviceId) { store.deviceId = genDeviceId(); saveStore(); }
             if (typeof store.settingsUpdatedAt !== "number") store.settingsUpdatedAt = 0;
             if (!Array.isArray(store.savedWords)) store.savedWords = [];
+            if (!Array.isArray(store.swNewsIds)) store.swNewsIds = null;
+            if (!Array.isArray(store.swLocalIds)) store.swLocalIds = null;
             if (typeof store.swOff !== "boolean") store.swOff = false;
             if (!store.classV3) {
               /* One-time: class days 3-5 (19/11, 23/11, 26/11/2026) arrive
@@ -751,12 +755,20 @@
        swPull merges the rows of BOTH device_ids.
        store.savedWords is the local mirror, so the
        deck works offline and before the table exists.
+       Deletions propagate the other way: the ids seen in the
+       shared "news" rows (store.swNewsIds) and in this browser's
+       news-app list (store.swLocalIds) are kept as baselines, and
+       a word that disappears from either was deleted in the news
+       app, so it is removed here too — local mirror, deck and
+       both DB copies — instead of being re-uploaded by the merge.
+       The first sync after this feature only records the
+       baselines, so nothing already synced is wiped by it.
        ============================================================ */
     var SW_LEVEL = 8, SW_LESSON = 1;
     var SW_NEWS_DEVICE = "news";
     var sw = { state: "unknown", /* unknown | ready | missing | offline */
       dirtyUp: {}, dirtyDel: {}, timer: null, flushing: false,
-      syncing: null, lastSyncAt: 0 };
+      syncing: null, lastSyncAt: 0, localIdsNow: null };
 
     function rebuildVocabIndex() {
       BY_ID = {}; LESSONS = {};
@@ -836,8 +848,21 @@
       if (added) { saveStore(); swSchedule(); }
       return added;
     }
+    function swRemoveWord(id) {
+      /* The word was deleted in the news app: drop it from the
+         local mirror and queue both DB copies (this browser's
+         device_id and the shared "news" one) for deletion, so it
+         stays deleted instead of being re-uploaded on a later
+         merge. Returns true when the word was present here. */
+      var before = (store.savedWords || []).length;
+      store.savedWords = (store.savedWords || []).filter(function (r) { return r.id !== id; });
+      if (store.savedWords.length === before) return false;
+      delete sw.dirtyUp[id];
+      sw.dirtyDel[id] = true;
+      return true;
+    }
     function swImportFromNewsApp() {
-      var lists = [];
+      var lists = [], found = false;
       try {
         var keys = ["docbao_public_saved_words_v1"];
         for (var i = 0; i < localStorage.length; i++) {
@@ -849,11 +874,39 @@
           if (!raw) return;
           try {
             var arr = JSON.parse(raw);
-            if (Array.isArray(arr)) lists = lists.concat(arr);
+            if (Array.isArray(arr)) { found = true; lists = lists.concat(arr); }
           } catch (e) { /* not a saved-words list */ }
         });
       } catch (e) { /* localStorage unavailable */ }
-      return swAddWords(lists);
+      var added = swAddWords(lists);
+      var removed = 0;
+      /* This browser's news-app list is authoritative for this
+         browser: a word that was in it at the last import and is
+         gone now was deleted in the news app here, so it goes
+         here too. When no list is found at all (the news app was
+         never used on this browser) there is no signal — and
+         never a deletion. sw.localIdsNow also tells swPull which
+         words this browser's news app still holds as saved. */
+      sw.localIdsNow = null;
+      if (found) {
+        var nowIds = {};
+        lists.forEach(function (it) {
+          var rec = swNormalize(it);
+          if (rec) nowIds[rec.id] = true;
+        });
+        sw.localIdsNow = nowIds;
+        if (Array.isArray(store.swLocalIds)) {
+          store.swLocalIds.forEach(function (id) {
+            if (!nowIds[id] && swRemoveWord(id)) removed++;
+          });
+        }
+        var newBaseline = Object.keys(nowIds);
+        if (removed || JSON.stringify(store.swLocalIds) !== JSON.stringify(newBaseline)) {
+          store.swLocalIds = newBaseline;
+          saveStore();
+        }
+      }
+      return { added: added, removed: removed };
     }
     function swPull() {
       /* Both row sets: this browser's own uploads and the shared
@@ -871,6 +924,8 @@
         sw.state = "ready";
         var rows = (Array.isArray(arr[0].body) ? arr[0].body : [])
           .concat(Array.isArray(arr[1].body) ? arr[1].body : []);
+        var newsIds = {};
+        (Array.isArray(arr[1].body) ? arr[1].body : []).forEach(function (r) { newsIds[r.word_id] = true; });
         var byId = {}, changed = false;
         (store.savedWords || []).forEach(function (r) { byId[r.id] = r; });
         var remoteIds = {};
@@ -884,12 +939,32 @@
             changed = true;
           }
         });
+        /* Deletion in the news app, seen from any browser: a word
+           that was in the shared "news" rows at the last pull and
+           is gone now was deleted there, so remove it here too
+           (and delete this browser's own DB copy via dirtyDel)
+           instead of re-uploading it below. Guards: a word this
+           browser's news app still lists as saved stays — that
+           list is this browser's own truth — and a word whose
+           upload is still pending is left alone. */
+        if (Array.isArray(store.swNewsIds)) {
+          store.swNewsIds.forEach(function (id) {
+            if (newsIds[id] || sw.dirtyDel[id] || sw.dirtyUp[id]) return;
+            if (sw.localIdsNow && sw.localIdsNow[id]) return;
+            if (byId[id]) { delete byId[id]; sw.dirtyDel[id] = true; changed = true; }
+          });
+        }
+        var newsBaselineChanged =
+          JSON.stringify(store.swNewsIds) !== JSON.stringify(Object.keys(newsIds));
+        store.swNewsIds = Object.keys(newsIds);
         /* Local rows the DB does not have yet are queued for upload. */
         Object.keys(byId).forEach(function (id) {
           if (!remoteIds[id] && !sw.dirtyDel[id]) sw.dirtyUp[id] = true;
         });
         if (changed) {
           store.savedWords = Object.keys(byId).map(function (id) { return byId[id]; });
+          saveStore();
+        } else if (newsBaselineChanged) {
           saveStore();
         }
         return changed;
@@ -957,14 +1032,15 @@
     }
     function swSync() {
       if (sw.syncing) return sw.syncing;
-      var added = swImportFromNewsApp();
+      var imp = swImportFromNewsApp();
       var p = swPull().then(function (changed) {
         swFlush();
-        if (added || changed) swAfterChange();
+        if (imp.added || imp.removed || changed) swAfterChange();
         else { renderSavedCount(); updateSwStatus(); }
       }).catch(function () {
         if (sw.state !== "missing") sw.state = "offline";
-        if (added) swAfterChange();
+        swFlush();
+        if (imp.added || imp.removed) swAfterChange();
         else { renderSavedCount(); updateSwStatus(); }
       });
       sw.syncing = p;
@@ -985,6 +1061,7 @@
          device_id's rows; clear it and let swSync() pull the new
          device's rows plus the shared "news" rows fresh. */
       store.savedWords = [];
+      store.swNewsIds = null; store.swLocalIds = null; sw.localIdsNow = null;
       sw.dirtyUp = {}; sw.dirtyDel = {};
       if (sw.state === "missing") sw.state = "unknown";
       saveStore();
