@@ -248,7 +248,7 @@
               <button class="grow" id="btnSwImport">
                 <span class="grow-label">Nhập từ đã lưu từ ô trên</span>
               </button>
-              <p class="note">Từ anh lưu ở app đọc báo nằm trên trình duyệt này; app flashcard tự chép chúng vào cơ sở dữ liệu Supabase của app flashcard (bảng flashcard_saved_words) và biến thành thẻ ôn FSRS trong mục “Đọc báo” (ở phần Chọn bài học, ngang hàng với SuperChinese và Từ lớp học), chấm và đồng bộ tiến độ như mọi từ khác. Xoá một từ ở đây chỉ xoá khỏi app flashcard, không đụng tới danh sách đã lưu bên app đọc báo.</p>
+              <p class="note">Từ anh lưu ở app đọc báo được app đọc báo đẩy thẳng vào cơ sở dữ liệu Supabase của app flashcard (bảng flashcard_saved_words) ngay lúc lưu, nên mở app flashcard ở bất kỳ trình duyệt hay máy nào cũng có ngay, không cần dùng chung một trình duyệt; app đang mở cũng tự nhận từ mới trong vòng khoảng một phút. Các từ đó thành thẻ ôn FSRS trong mục “Đọc báo” (ở phần Chọn bài học, ngang hàng với SuperChinese và Từ lớp học), chấm và đồng bộ tiến độ như mọi từ khác. App cũng tự chép thêm các từ đã lưu còn nằm trong trình duyệt này lên cơ sở dữ liệu. Xoá một từ ở đây là xoá khỏi app flashcard trên mọi trình duyệt, không đụng tới danh sách đã lưu bên app đọc báo.</p>
             </section>
 
             <section class="gsection">
@@ -742,19 +742,27 @@
     }
 
     /* ============================================================
-       Saved words — the words saved in the news-reading app live in
-       this browser's localStorage (key docbao_public_saved_words_v1;
-       both apps are served from the same origin, so the list is
-       readable here). They are copied into THIS app's Supabase DB
-       (table flashcard_saved_words, keyed by device_id) and studied
-       as a normal FSRS deck (level 8, "Đọc báo"); grades sync via
-       the usual flashcard_progress / flashcard_reviews tables.
-       store.savedWords is the local mirror, so the deck works
-       offline and before the table exists.
+       Saved words — studied as a normal FSRS deck (level 8,
+       "Đọc báo"); grades sync via the usual flashcard_progress /
+       flashcard_reviews tables. Two sources feed the deck, both
+       landing in THIS app's Supabase table flashcard_saved_words:
+       1. The news-reading app itself pushes every word the moment
+          it is saved there, under the fixed shared device_id "news"
+          (SW_NEWS_DEVICE) — so the word is here on ANY browser or
+          device, not only where both apps share one browser.
+       2. This app also imports this browser's copy of the news
+          app's list (localStorage key docbao_public_saved_words_v1;
+          both apps are served from the same origin) and uploads it
+          under this browser's own device_id, as before.
+       swPull merges the rows of BOTH device_ids; swDelete removes
+       both copies. store.savedWords is the local mirror, so the
+       deck works offline and before the table exists.
        ============================================================ */
     var SW_LEVEL = 8, SW_LESSON = 1;
+    var SW_NEWS_DEVICE = "news";
     var sw = { state: "unknown", /* unknown | ready | missing | offline */
-      dirtyUp: {}, dirtyDel: {}, timer: null, flushing: false };
+      dirtyUp: {}, dirtyDel: {}, timer: null, flushing: false,
+      syncing: null, lastSyncAt: 0 };
 
     function rebuildVocabIndex() {
       BY_ID = {}; LESSONS = {};
@@ -842,13 +850,21 @@
       return swAddWords(lists);
     }
     function swPull() {
-      var q = "flashcard_saved_words?device_id=eq." + encodeURIComponent(store.deviceId) +
-        "&select=*&order=word_id.asc&limit=1000";
-      return sbReq(q).then(function (res) {
-        if (sbIsMissing(res.status, res.body)) { sw.state = "missing"; return false; }
-        if (res.status >= 400) throw new Error("http " + res.status);
+      /* Both row sets: this browser's own uploads and the shared
+         "news" rows the news app pushes at save time (any browser). */
+      function fetchFor(dev) {
+        return sbReq("flashcard_saved_words?device_id=eq." + encodeURIComponent(dev) +
+          "&select=*&order=word_id.asc&limit=1000");
+      }
+      return Promise.all([fetchFor(store.deviceId), fetchFor(SW_NEWS_DEVICE)]).then(function (arr) {
+        if (sbIsMissing(arr[0].status, arr[0].body) || sbIsMissing(arr[1].status, arr[1].body)) {
+          sw.state = "missing"; return false;
+        }
+        if (arr[0].status >= 400) throw new Error("http " + arr[0].status);
+        if (arr[1].status >= 400) throw new Error("http " + arr[1].status);
         sw.state = "ready";
-        var rows = Array.isArray(res.body) ? res.body : [];
+        var rows = (Array.isArray(arr[0].body) ? arr[0].body : [])
+          .concat(Array.isArray(arr[1].body) ? arr[1].body : []);
         var byId = {}, changed = false;
         (store.savedWords || []).forEach(function (r) { byId[r.id] = r; });
         var remoteIds = {};
@@ -906,12 +922,19 @@
         }
       }
       dels.forEach(function (id) {
-        jobs.push(sbReq("flashcard_saved_words?device_id=eq." + encodeURIComponent(store.deviceId) +
-          "&word_id=eq." + encodeURIComponent(id), {
-          method: "DELETE", headers: { Prefer: "return=minimal" }
-        }).then(function (res) {
-          if (sbIsMissing(res.status, res.body)) { sw.state = "missing"; return; }
-          if (res.status >= 400) throw new Error("delete saved " + res.status);
+        /* The word may live under this browser's device_id (local
+           import) and/or as a shared "news" row pushed by the news
+           app; remove both copies so it stays deleted everywhere. */
+        function delFor(dev) {
+          return sbReq("flashcard_saved_words?device_id=eq." + encodeURIComponent(dev) +
+            "&word_id=eq." + encodeURIComponent(id), {
+            method: "DELETE", headers: { Prefer: "return=minimal" }
+          }).then(function (res) {
+            if (sbIsMissing(res.status, res.body)) { sw.state = "missing"; return; }
+            if (res.status >= 400) throw new Error("delete saved " + res.status);
+          });
+        }
+        jobs.push(Promise.all([delFor(store.deviceId), delFor(SW_NEWS_DEVICE)]).then(function () {
           delete sw.dirtyDel[id];
         }));
       });
@@ -927,8 +950,9 @@
       });
     }
     function swSync() {
+      if (sw.syncing) return sw.syncing;
       var added = swImportFromNewsApp();
-      return swPull().then(function (changed) {
+      var p = swPull().then(function (changed) {
         swFlush();
         if (added || changed) swAfterChange();
         else { renderSavedWords(); updateSwStatus(); }
@@ -937,6 +961,18 @@
         if (added) swAfterChange();
         else { renderSavedWords(); updateSwStatus(); }
       });
+      sw.syncing = p;
+      p.then(function () { sw.syncing = null; sw.lastSyncAt = Date.now(); });
+      return p;
+    }
+    /* Re-pull at most once per minGap ms: used when the app returns
+       to the foreground and on a slow timer, so a word the news app
+       just pushed (from any browser) appears here on its own,
+       without reopening the app or pressing the sync button. */
+    function swSyncFresh(minGap) {
+      if (sw.state === "missing") return Promise.resolve(false);
+      if (Date.now() - (sw.lastSyncAt || 0) < minGap) return Promise.resolve(false);
+      return swSync();
     }
     function swDelete(id) {
       store.savedWords = (store.savedWords || []).filter(function (r) { return r.id !== id; });
@@ -947,8 +983,9 @@
       swAfterChange();
     }
     function swResetForDevice() {
-      /* Saved words belong to the previous device_id; the new device's
-         list is pulled fresh by swSync(). */
+      /* The local mirror was reconciled against the previous
+         device_id's rows; clear it and let swSync() pull the new
+         device's rows plus the shared "news" rows fresh. */
       store.savedWords = [];
       sw.dirtyUp = {}; sw.dirtyDel = {};
       if (sw.state === "missing") sw.state = "unknown";
@@ -1640,12 +1677,17 @@
     });
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "hidden") { sbFlush(); swFlush(); }
+      else swSyncFresh(5000);
     });
+    window.addEventListener("focus", function () { swSyncFresh(5000); });
     setInterval(function () {
       if (sb.state !== "missing" &&
           (Object.keys(sb.dirtyProg).length || sb.dirtyReviews.length || sb.settingsDirty)) sbFlush();
       if (sw.state !== "missing" &&
           (Object.keys(sw.dirtyUp).length || Object.keys(sw.dirtyDel).length)) swFlush();
+      /* While the app sits open, keep the Đọc báo deck fresh: words
+         the news app pushed from any browser land within a minute. */
+      if (document.visibilityState === "visible") swSyncFresh(60000);
     }, 30000);
     document.getElementById("btnSwSync").addEventListener("click", function () {
       var m = document.getElementById("swMsg");
