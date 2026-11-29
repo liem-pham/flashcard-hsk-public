@@ -185,6 +185,19 @@
       .msg.err { display: block; background: var(--err-bg); }
       .view { display: none; }
       .view.active { display: block; }
+
+      /* ---------- Saved words (from the news app) ---------- */
+      .grow textarea { flex: 1; min-width: 0; font: inherit; color: inherit; background: transparent;
+        border: 0; outline: none; resize: vertical; min-height: 4.5rem; line-height: 1.45; }
+      .grow textarea::placeholder { color: var(--faint); }
+      .sw-row { display: flex; align-items: flex-start; gap: 10px; width: 100%;
+        background: var(--row-fill); border: 1px solid var(--card-stroke); border-radius: 10px;
+        padding: 10px 14px; margin-top: 10px; }
+      .sw-main { flex: 1; min-width: 0; text-align: left; }
+      .sw-hanzi { font-family: var(--zh-font); font-weight: 700; font-size: 1.15rem; }
+      .sw-py { color: var(--orange); font-size: 0.9rem; margin-left: 8px; }
+      .sw-vi { font-size: 0.92rem; margin-top: 2px; line-height: 1.4; }
+      .sw-del { color: var(--red); font-weight: 600; font-size: 0.92rem; padding: 4px 8px; flex: none; }
       @media (prefers-reduced-motion: reduce) {
         .sheet { transition: none; }
       }
@@ -219,6 +232,23 @@
               <h3>Chọn bài học</h3>
               <div id="levelList"></div>
               <p class="note">Bỏ chọn một bài không xoá tiến độ đã học của bài đó.</p>
+            </section>
+
+            <section class="gsection">
+              <h3>Từ đã lưu</h3>
+              <div id="swList"></div>
+              <div class="msg" id="swMsg" role="status"></div>
+              <p class="note" id="swStatus">Đang kiểm tra cơ sở dữ liệu từ đã lưu…</p>
+              <button class="grow" id="btnSwSync">
+                <span class="grow-label">Đồng bộ từ đã lưu ngay</span>
+              </button>
+              <div class="grow" style="align-items:flex-start">
+                <textarea id="swImportText" placeholder="Nếu app không tự nhận được: dán JSON danh sách từ đã lưu của app đọc báo vào đây" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>
+              </div>
+              <button class="grow" id="btnSwImport">
+                <span class="grow-label">Nhập từ đã lưu từ ô trên</span>
+              </button>
+              <p class="note">Từ anh lưu ở app đọc báo nằm trên trình duyệt này; app flashcard tự chép chúng vào cơ sở dữ liệu Supabase của app flashcard (bảng flashcard_saved_words) và biến thành thẻ ôn FSRS trong nhóm “Từ đã lưu”, chấm và đồng bộ tiến độ như mọi từ khác. Xoá một từ ở đây chỉ xoá khỏi app flashcard, không đụng tới danh sách đã lưu bên app đọc báo.</p>
             </section>
 
             <section class="gsection">
@@ -263,7 +293,7 @@
                 <span class="grow-label">Tải file SQL tạo bảng đồng bộ</span>
                 <span class="grow-sub">flashcard-supabase.sql</span>
               </button>
-              <p class="note">Mã thiết bị ở trên là của trình duyệt này. Tiến độ đồng bộ qua Supabase theo mã thiết bị: sang máy khác, nhập mã này vào ô trên là học tiếp đúng tiến độ. Lần đầu bật đồng bộ cần chạy file SQL này trong Supabase Dashboard (SQL Editor) để tạo 3 bảng flashcard_*; chưa chạy thì app vẫn lưu tiến độ trên trình duyệt này, và tự đồng bộ lên khi bảng có. Mất mạng vẫn học bình thường bằng dữ liệu trên máy, app tự đồng bộ lại khi có mạng.</p>
+              <p class="note">Mã thiết bị ở trên là của trình duyệt này. Tiến độ đồng bộ qua Supabase theo mã thiết bị: sang máy khác, nhập mã này vào ô trên là học tiếp đúng tiến độ. Lần đầu bật đồng bộ cần chạy file SQL này trong Supabase Dashboard (SQL Editor) để tạo 4 bảng flashcard_*; chưa chạy thì app vẫn lưu tiến độ trên trình duyệt này, và tự đồng bộ lên khi bảng có. Mất mạng vẫn học bình thường bằng dữ liệu trên máy, app tự đồng bộ lại khi có mạng.</p>
             </section>
 
             <section class="gsection">
@@ -453,7 +483,8 @@
         sel: { "0-1": true, "0-2": true, "0-3": true, "0-4": true, "0-5": true },   /* all class days selected on first run, as in the iOS app */
         classV3: true,   /* class days 3-5 (19/11, 23/11, 26/11) default-selection applied */
         pin: false, nghia: false,
-        prog: {}, events: [], totalEvents: 0
+        prog: {}, events: [], totalEvents: 0,
+        savedWords: []   /* copies of the news app's saved words, mirrored to flashcard_saved_words */
       };
     }
     function loadStore() {
@@ -465,6 +496,7 @@
             store = s;
             if (!store.deviceId) { store.deviceId = genDeviceId(); saveStore(); }
             if (typeof store.settingsUpdatedAt !== "number") store.settingsUpdatedAt = 0;
+            if (!Array.isArray(store.savedWords)) store.savedWords = [];
             if (!store.classV3) {
               /* One-time: class days 3-5 (19/11, 23/11, 26/11/2026) arrive
                  selected by default; every other saved choice is untouched.
@@ -710,6 +742,254 @@
     }
 
     /* ============================================================
+       Saved words — the words saved in the news-reading app live in
+       this browser's localStorage (key docbao_public_saved_words_v1;
+       both apps are served from the same origin, so the list is
+       readable here). They are copied into THIS app's Supabase DB
+       (table flashcard_saved_words, keyed by device_id) and studied
+       as a normal FSRS deck (level 8, "Từ đã lưu"); grades sync via
+       the usual flashcard_progress / flashcard_reviews tables.
+       store.savedWords is the local mirror, so the deck works
+       offline and before the table exists.
+       ============================================================ */
+    var SW_LEVEL = 8, SW_LESSON = 1;
+    var sw = { state: "unknown", /* unknown | ready | missing | offline */
+      dirtyUp: {}, dirtyDel: {}, timer: null, flushing: false };
+
+    function rebuildVocabIndex() {
+      BY_ID = {}; LESSONS = {};
+      WORDS.forEach(function (wd) {
+        BY_ID[wd.id] = wd;
+        if (!LESSONS[wd.level]) LESSONS[wd.level] = [];
+        if (LESSONS[wd.level].indexOf(wd.lesson) === -1) LESSONS[wd.level].push(wd.lesson);
+      });
+      LEVELS = Object.keys(LESSONS).map(Number).sort(function (a, b) { return a - b; });
+      LEVELS.forEach(function (l) { LESSONS[l].sort(function (a, b) { return a - b; }); });
+    }
+    function swWordId(hanzi) { return "saved-" + hanzi; }
+    function swNormalize(it) {
+      if (!it || typeof it !== "object") return null;
+      var hanzi = String(it.hanzi || it.word || "").trim();
+      var vi = String(it.vi || it.vietnamese || "").trim();
+      if (!hanzi || !vi) return null;
+      return { id: swWordId(hanzi), hanzi: hanzi,
+        pinyin: String(it.pinyin || ""), hanViet: String(it.hanViet || it.hanviet || ""),
+        vi: vi, pos: String(it.pos || ""), exZh: String(it.exZh || ""),
+        exPinyin: String(it.exPinyin || ""), exVi: String(it.exVi || "") };
+    }
+    function swToWord(r) {
+      return { id: r.id, hanzi: r.hanzi, pinyin: r.pinyin, pos: r.pos, hanViet: r.hanViet,
+        vi: r.vi, exZh: r.exZh, exPinyin: r.exPinyin, exVi: r.exVi,
+        level: SW_LEVEL, lesson: SW_LESSON, chars: [] };
+    }
+    function mergeSavedIntoVocab() {
+      WORDS = WORDS.filter(function (wd) { return wd.level !== SW_LEVEL; });
+      (store.savedWords || []).forEach(function (r) { WORDS.push(swToWord(r)); });
+      rebuildVocabIndex();
+      if (store.savedWords && store.savedWords.length &&
+          store.sel[selKey(SW_LEVEL, SW_LESSON)] === undefined) {
+        /* First time saved words show up: select their lesson by
+           default (an explicit later deselect is respected). */
+        store.sel[selKey(SW_LEVEL, SW_LESSON)] = true;
+        sbMarkSettings();
+      }
+    }
+    function swAfterChange() {
+      mergeSavedIntoVocab();
+      buildQueue();
+      renderDeck(false);
+      renderSavedWords();
+      updateSwStatus();
+    }
+    function swAddWords(items) {
+      if (!Array.isArray(items)) return 0;
+      var byId = {};
+      (store.savedWords || []).forEach(function (r) { byId[r.id] = true; });
+      var added = 0;
+      items.forEach(function (it) {
+        var rec = swNormalize(it);
+        if (!rec || byId[rec.id]) return;
+        byId[rec.id] = true;
+        store.savedWords.push(rec);
+        delete sw.dirtyDel[rec.id];
+        sw.dirtyUp[rec.id] = true;
+        added++;
+      });
+      if (added) { saveStore(); swSchedule(); }
+      return added;
+    }
+    function swImportFromNewsApp() {
+      var lists = [];
+      try {
+        var keys = ["docbao_public_saved_words_v1"];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && /saved_words/.test(k) && keys.indexOf(k) === -1) keys.push(k);
+        }
+        keys.forEach(function (k) {
+          var raw = localStorage.getItem(k);
+          if (!raw) return;
+          try {
+            var arr = JSON.parse(raw);
+            if (Array.isArray(arr)) lists = lists.concat(arr);
+          } catch (e) { /* not a saved-words list */ }
+        });
+      } catch (e) { /* localStorage unavailable */ }
+      return swAddWords(lists);
+    }
+    function swPull() {
+      var q = "flashcard_saved_words?device_id=eq." + encodeURIComponent(store.deviceId) +
+        "&select=*&order=word_id.asc&limit=1000";
+      return sbReq(q).then(function (res) {
+        if (sbIsMissing(res.status, res.body)) { sw.state = "missing"; return false; }
+        if (res.status >= 400) throw new Error("http " + res.status);
+        sw.state = "ready";
+        var rows = Array.isArray(res.body) ? res.body : [];
+        var byId = {}, changed = false;
+        (store.savedWords || []).forEach(function (r) { byId[r.id] = r; });
+        var remoteIds = {};
+        rows.forEach(function (r) {
+          remoteIds[r.word_id] = true;
+          if (sw.dirtyDel[r.word_id]) return;
+          if (!byId[r.word_id]) {
+            byId[r.word_id] = { id: r.word_id, hanzi: r.hanzi, pinyin: r.pinyin || "",
+              hanViet: r.han_viet || "", vi: r.vi || "", pos: r.pos || "",
+              exZh: r.ex_zh || "", exPinyin: r.ex_pinyin || "", exVi: r.ex_vi || "" };
+            changed = true;
+          }
+        });
+        /* Local rows the DB does not have yet are queued for upload. */
+        Object.keys(byId).forEach(function (id) {
+          if (!remoteIds[id] && !sw.dirtyDel[id]) sw.dirtyUp[id] = true;
+        });
+        if (changed) {
+          store.savedWords = Object.keys(byId).map(function (id) { return byId[id]; });
+          saveStore();
+        }
+        return changed;
+      });
+    }
+    function swSchedule() {
+      if (sw.timer) return;
+      sw.timer = setTimeout(function () { sw.timer = null; swFlush(); }, 1200);
+    }
+    function swFlush() {
+      if (sw.flushing || sw.state === "missing") return;
+      var ups = Object.keys(sw.dirtyUp), dels = Object.keys(sw.dirtyDel);
+      if (!ups.length && !dels.length) return;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+      var byId = {};
+      (store.savedWords || []).forEach(function (r) { byId[r.id] = r; });
+      sw.flushing = true;
+      var jobs = [];
+      if (ups.length) {
+        var rows = ups.filter(function (id) { return !!byId[id]; }).map(function (id) {
+          var r = byId[id];
+          return { device_id: store.deviceId, word_id: id, hanzi: r.hanzi,
+            pinyin: r.pinyin, han_viet: r.hanViet, vi: r.vi, pos: r.pos,
+            ex_zh: r.exZh, ex_pinyin: r.exPinyin, ex_vi: r.exVi };
+        });
+        if (rows.length) {
+          jobs.push(sbReq("flashcard_saved_words?on_conflict=device_id,word_id", {
+            method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: rows
+          }).then(function (res) {
+            if (sbIsMissing(res.status, res.body)) { sw.state = "missing"; return; }
+            if (res.status >= 400) throw new Error("push saved " + res.status);
+            ups.forEach(function (id) { delete sw.dirtyUp[id]; });
+          }));
+        } else {
+          ups.forEach(function (id) { delete sw.dirtyUp[id]; });
+        }
+      }
+      dels.forEach(function (id) {
+        jobs.push(sbReq("flashcard_saved_words?device_id=eq." + encodeURIComponent(store.deviceId) +
+          "&word_id=eq." + encodeURIComponent(id), {
+          method: "DELETE", headers: { Prefer: "return=minimal" }
+        }).then(function (res) {
+          if (sbIsMissing(res.status, res.body)) { sw.state = "missing"; return; }
+          if (res.status >= 400) throw new Error("delete saved " + res.status);
+          delete sw.dirtyDel[id];
+        }));
+      });
+      Promise.all(jobs).then(function () {
+        sw.flushing = false;
+        if (sw.state !== "missing") sw.state = "ready";
+        updateSwStatus();
+        if (Object.keys(sw.dirtyUp).length || Object.keys(sw.dirtyDel).length) swSchedule();
+      }).catch(function () {
+        sw.flushing = false;
+        if (sw.state !== "missing") sw.state = "offline";
+        updateSwStatus();
+      });
+    }
+    function swSync() {
+      var added = swImportFromNewsApp();
+      return swPull().then(function (changed) {
+        swFlush();
+        if (added || changed) swAfterChange();
+        else { renderSavedWords(); updateSwStatus(); }
+      }).catch(function () {
+        if (sw.state !== "missing") sw.state = "offline";
+        if (added) swAfterChange();
+        else { renderSavedWords(); updateSwStatus(); }
+      });
+    }
+    function swDelete(id) {
+      store.savedWords = (store.savedWords || []).filter(function (r) { return r.id !== id; });
+      delete sw.dirtyUp[id];
+      sw.dirtyDel[id] = true;
+      saveStore();
+      swSchedule();
+      swAfterChange();
+    }
+    function swResetForDevice() {
+      /* Saved words belong to the previous device_id; the new device's
+         list is pulled fresh by swSync(). */
+      store.savedWords = [];
+      sw.dirtyUp = {}; sw.dirtyDel = {};
+      if (sw.state === "missing") sw.state = "unknown";
+      saveStore();
+    }
+    function renderSavedWords() {
+      var list = document.getElementById("swList");
+      if (!list || !store) return;
+      list.innerHTML = "";
+      var rows = store.savedWords || [];
+      if (!rows.length) {
+        list.innerHTML = '<p class="note" style="margin:0">Chưa có từ đã lưu nào trong cơ sở dữ liệu của app này.</p>';
+        return;
+      }
+      rows.forEach(function (r) {
+        var row = document.createElement("div");
+        row.className = "sw-row";
+        row.innerHTML = '<div class="sw-main"><span class="sw-hanzi">' + esc(r.hanzi) + "</span>" +
+          (r.pinyin ? '<span class="sw-py">' + esc(r.pinyin) + "</span>" : "") +
+          '<div class="sw-vi">' + esc(r.vi) + "</div></div>";
+        var del = document.createElement("button");
+        del.className = "sw-del";
+        del.textContent = "Xoá";
+        del.setAttribute("aria-label", "Xoá từ " + r.hanzi + " khỏi app flashcard");
+        del.addEventListener("click", function () { swDelete(r.id); });
+        row.appendChild(del);
+        list.appendChild(row);
+      });
+    }
+    function updateSwStatus() {
+      var el = document.getElementById("swStatus");
+      if (!el || !store) return;
+      var n = (store.savedWords || []).length;
+      if (sw.state === "ready") {
+        el.textContent = "Đã lưu " + fmt(n) + " từ vào cơ sở dữ liệu Supabase của app flashcard.";
+      } else if (sw.state === "missing") {
+        el.textContent = "Chưa có bảng flashcard_saved_words trên Supabase — từ tạm lưu trên trình duyệt này. Chạy lại file SQL tạo bảng (bản mới có thêm bảng này) trong Supabase Dashboard để lưu hẳn vào cơ sở dữ liệu; app sẽ tự đẩy lên sau đó.";
+      } else if (sw.state === "offline") {
+        el.textContent = "Chưa nối được Supabase — từ đã lưu tạm trên trình duyệt này, app tự đẩy vào cơ sở dữ liệu khi có mạng.";
+      } else {
+        el.textContent = "Đang kiểm tra cơ sở dữ liệu từ đã lưu…";
+      }
+    }
+
+    /* ============================================================
        Vocabulary + queue (endless study, exactly like the iOS app)
        ============================================================ */
     var WORDS = [], BY_ID = {}, LEVELS = [], LESSONS = {}; /* LESSONS[level] = [lesson...] */
@@ -738,9 +1018,11 @@
     function levelName(level) {
       if (level === 0) return "Từ lớp học";
       if (level === 7) return "SuperChinese";
+      if (level === 8) return "Từ đã lưu";
       return "HSK " + level;
     }
     function lessonName(level, lesson) {
+      if (level === 8) return "Từ app đọc báo";
       if (level === 7) return "Level " + lesson;
       if (level === 0) {
         if (lesson === 1) return "09/11/2026";
@@ -1096,6 +1378,8 @@
       document.getElementById("swMeaning").checked = store.nghia;
       renderLevels();
       renderStats();
+      renderSavedWords();
+      updateSwStatus();
       updateSyncStatus();
       showView(viewMain);
       sheet.classList.add("open");
@@ -1216,6 +1500,7 @@
             store.deviceId = payload.deviceId;
             sb.dirtyProg = {}; sb.dirtyReviews = []; sb.settingsDirty = false;
             if (sb.state === "missing") sb.state = "unknown";
+            swResetForDevice();
           }
           var cards = 0;
           payload.progress.forEach(function (it) {
@@ -1249,6 +1534,7 @@
           Object.keys(store.prog).forEach(function (wid) { sb.dirtyProg[wid] = true; });
           addedEvents.forEach(function (e) { sb.dirtyReviews.push(e); });
           sbSchedule();
+          swSync();
           updateSyncStatus();
           buildQueue();
           selAtOpen = Array.from(selectedKeys()).sort().join(",");
@@ -1312,6 +1598,7 @@
       store.deviceId = v;
       sb.dirtyProg = {}; sb.dirtyReviews = []; sb.settingsDirty = false;
       if (sb.state === "missing") sb.state = "unknown";
+      swResetForDevice();
       saveStore();
       updateSyncStatus();
       sbPullMerge().then(function () {
@@ -1319,6 +1606,7 @@
         renderDeck(false);
         renderStats();
         updateSyncStatus();
+        swSync();
         m.textContent = "Đã chuyển sang mã thiết bị mới và tải tiến độ của mã đó về máy này.";
         m.className = "msg ok";
         inp.value = "";
@@ -1334,16 +1622,49 @@
     });
     window.addEventListener("online", function () {
       if (sb.state === "offline") sb.state = "unknown";
+      if (sw.state === "offline") sw.state = "unknown";
       sbPullMerge();
       sbFlush();
+      swSync();
     });
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "hidden") sbFlush();
+      if (document.visibilityState === "hidden") { sbFlush(); swFlush(); }
     });
     setInterval(function () {
       if (sb.state !== "missing" &&
           (Object.keys(sb.dirtyProg).length || sb.dirtyReviews.length || sb.settingsDirty)) sbFlush();
+      if (sw.state !== "missing" &&
+          (Object.keys(sw.dirtyUp).length || Object.keys(sw.dirtyDel).length)) swFlush();
     }, 30000);
+    document.getElementById("btnSwSync").addEventListener("click", function () {
+      var m = document.getElementById("swMsg");
+      swSync().then(function () {
+        m.textContent = "Đã đồng bộ từ đã lưu: hiện có " + fmt((store.savedWords || []).length) + " từ trong app.";
+        m.className = "msg ok";
+      });
+    });
+    document.getElementById("btnSwImport").addEventListener("click", function () {
+      var ta = document.getElementById("swImportText");
+      var m = document.getElementById("swMsg");
+      var items = null;
+      try { items = JSON.parse(ta.value); } catch (e) { /* handled below */ }
+      if (!Array.isArray(items)) {
+        m.textContent = "Nội dung dán vào chưa đúng định dạng: cần là JSON danh sách từ của app đọc báo (mỗi từ có word, pinyin, vietnamese, hanviet).";
+        m.className = "msg err";
+        return;
+      }
+      var added = swAddWords(items);
+      if (added) {
+        ta.value = "";
+        swAfterChange();
+        swFlush();
+        m.textContent = "Đã nhập " + added + " từ mới và lưu vào cơ sở dữ liệu của app.";
+        m.className = "msg ok";
+      } else {
+        m.textContent = "Không có từ mới nào: các từ dán vào đã có trong app rồi, hoặc thiếu nghĩa tiếng Việt.";
+        m.className = "msg err";
+      }
+    });
     document.getElementById("btnExport").addEventListener("click", exportBackup);
     var fileInput = document.getElementById("fileImport");
     document.getElementById("btnImport").addEventListener("click", function () { fileInput.click(); });
@@ -1358,13 +1679,9 @@
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
       .then(function (data) {
         WORDS = data;
-        data.forEach(function (wd) {
-          BY_ID[wd.id] = wd;
-          if (!LESSONS[wd.level]) { LESSONS[wd.level] = []; }
-          if (LESSONS[wd.level].indexOf(wd.lesson) === -1) LESSONS[wd.level].push(wd.lesson);
-        });
-        LEVELS = Object.keys(LESSONS).map(Number).sort(function (a, b) { return a - b; });
-        LEVELS.forEach(function (l) { LESSONS[l].sort(function (a, b) { return a - b; }); });
+        /* Saved words from the local mirror join the deck immediately,
+           even offline; the DB copy is reconciled by swSync() below. */
+        mergeSavedIntoVocab();
         buildQueue();
         renderDeck(false);
         /* Sync in the background: the deck is already usable from the
@@ -1372,6 +1689,7 @@
         sbPullMerge().then(function (changed) {
           if (changed) { buildQueue(); renderDeck(false); }
         });
+        swSync();
       })
       .catch(function () {
         deckEl.innerHTML = '<div class="empty"><h2>Không tải được từ vựng</h2>' +
