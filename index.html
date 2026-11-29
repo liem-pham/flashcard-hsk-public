@@ -190,14 +190,6 @@
       .grow textarea { flex: 1; min-width: 0; font: inherit; color: inherit; background: transparent;
         border: 0; outline: none; resize: vertical; min-height: 4.5rem; line-height: 1.45; }
       .grow textarea::placeholder { color: var(--faint); }
-      .sw-row { display: flex; align-items: flex-start; gap: 10px; width: 100%;
-        background: var(--row-fill); border: 1px solid var(--card-stroke); border-radius: 10px;
-        padding: 10px 14px; margin-top: 10px; }
-      .sw-main { flex: 1; min-width: 0; text-align: left; }
-      .sw-hanzi { font-family: var(--zh-font); font-weight: 700; font-size: 1.15rem; }
-      .sw-py { color: var(--orange); font-size: 0.9rem; margin-left: 8px; }
-      .sw-vi { font-size: 0.92rem; margin-top: 2px; line-height: 1.4; }
-      .sw-del { color: var(--red); font-weight: 600; font-size: 0.92rem; padding: 4px 8px; flex: none; }
       @media (prefers-reduced-motion: reduce) {
         .sheet { transition: none; }
       }
@@ -236,7 +228,7 @@
 
             <section class="gsection">
               <h3>Đọc báo · Từ đã lưu</h3>
-              <div id="swList"></div>
+              <div class="grow"><span class="grow-label">Số từ đã lưu từ app đọc báo</span><span class="val" id="swCount">0</span></div>
               <div class="msg" id="swMsg" role="status"></div>
               <p class="note" id="swStatus">Đang kiểm tra cơ sở dữ liệu từ đã lưu…</p>
               <button class="grow" id="btnSwSync">
@@ -248,7 +240,7 @@
               <button class="grow" id="btnSwImport">
                 <span class="grow-label">Nhập từ đã lưu từ ô trên</span>
               </button>
-              <p class="note">Từ anh lưu ở app đọc báo được app đọc báo đẩy thẳng vào cơ sở dữ liệu Supabase của app flashcard (bảng flashcard_saved_words) ngay lúc lưu, nên mở app flashcard ở bất kỳ trình duyệt hay máy nào cũng có ngay, không cần dùng chung một trình duyệt; app đang mở cũng tự nhận từ mới trong vòng khoảng một phút. Các từ đó thành thẻ ôn FSRS trong mục “Đọc báo” (ở phần Chọn bài học, ngang hàng với SuperChinese và Từ lớp học), chấm và đồng bộ tiến độ như mọi từ khác. App cũng tự chép thêm các từ đã lưu còn nằm trong trình duyệt này lên cơ sở dữ liệu. Xoá một từ ở đây là xoá khỏi app flashcard trên mọi trình duyệt, không đụng tới danh sách đã lưu bên app đọc báo.</p>
+              <p class="note">Từ anh lưu ở app đọc báo được app đọc báo đẩy thẳng vào cơ sở dữ liệu Supabase của app flashcard (bảng flashcard_saved_words) ngay lúc lưu, nên mở app flashcard ở bất kỳ trình duyệt hay máy nào cũng có ngay, không cần dùng chung một trình duyệt; app đang mở cũng tự nhận từ mới trong vòng khoảng một phút. Các từ đó thành thẻ ôn FSRS trong mục “Đọc báo” (ở phần Chọn bài học, ngang hàng với SuperChinese và Từ lớp học), chấm và đồng bộ tiến độ như mọi từ khác. App cũng tự chép thêm các từ đã lưu còn nằm trong trình duyệt này lên cơ sở dữ liệu.</p>
             </section>
 
             <section class="gsection">
@@ -484,7 +476,8 @@
         classV3: true,   /* class days 3-5 (19/11, 23/11, 26/11) default-selection applied */
         pin: false, nghia: false,
         prog: {}, events: [], totalEvents: 0,
-        savedWords: []   /* copies of the news app's saved words, mirrored to flashcard_saved_words */
+        savedWords: [],   /* copies of the news app's saved words, mirrored to flashcard_saved_words */
+        swOff: false   /* true only after an explicit picker deselect of the Đọc báo lesson */
       };
     }
     function loadStore() {
@@ -497,6 +490,7 @@
             if (!store.deviceId) { store.deviceId = genDeviceId(); saveStore(); }
             if (typeof store.settingsUpdatedAt !== "number") store.settingsUpdatedAt = 0;
             if (!Array.isArray(store.savedWords)) store.savedWords = [];
+            if (typeof store.swOff !== "boolean") store.swOff = false;
             if (!store.classV3) {
               /* One-time: class days 3-5 (19/11, 23/11, 26/11/2026) arrive
                  selected by default; every other saved choice is untouched.
@@ -754,8 +748,8 @@
           app's list (localStorage key docbao_public_saved_words_v1;
           both apps are served from the same origin) and uploads it
           under this browser's own device_id, as before.
-       swPull merges the rows of BOTH device_ids; swDelete removes
-       both copies. store.savedWords is the local mirror, so the
+       swPull merges the rows of BOTH device_ids.
+       store.savedWords is the local mirror, so the
        deck works offline and before the table exists.
        ============================================================ */
     var SW_LEVEL = 8, SW_LESSON = 1;
@@ -798,10 +792,15 @@
       WORDS = WORDS.filter(function (wd) { return wd.level !== SW_LEVEL; });
       (store.savedWords || []).forEach(function (r) { WORDS.push(swToWord(r)); });
       rebuildVocabIndex();
-      if (store.savedWords && store.savedWords.length &&
-          store.sel[selKey(SW_LEVEL, SW_LESSON)] === undefined) {
-        /* First time saved words show up: select their lesson by
-           default (an explicit later deselect is respected). */
+      if (store.savedWords && store.savedWords.length && !store.swOff &&
+          store.sel[selKey(SW_LEVEL, SW_LESSON)] !== true) {
+        /* Saved words must land as study cards: keep their lesson
+           selected while words are present. A synced settings object
+           can carry a stale "8-1": false (saved before any word had
+           ever arrived, or before this lesson existed), which must
+           not strand the words outside the queue; only an explicit
+           deselect in the lesson picker — recorded in store.swOff —
+           keeps the lesson off. */
         store.sel[selKey(SW_LEVEL, SW_LESSON)] = true;
         sbMarkSettings();
       }
@@ -810,8 +809,15 @@
       mergeSavedIntoVocab();
       buildQueue();
       renderDeck(false);
-      renderSavedWords();
+      renderSavedCount();
       updateSwStatus();
+      /* The picker counts and totals must move with the deck: if
+         Settings is already open when a sync lands, "Đọc báo — N từ"
+         and the lesson's x/y counts update in place instead of
+         staying at whatever they showed when the sheet opened. */
+      renderLevels();
+      renderStats();
+      if (pickerLevel !== null) renderLessons();
     }
     function swAddWords(items) {
       if (!Array.isArray(items)) return 0;
@@ -955,11 +961,11 @@
       var p = swPull().then(function (changed) {
         swFlush();
         if (added || changed) swAfterChange();
-        else { renderSavedWords(); updateSwStatus(); }
+        else { renderSavedCount(); updateSwStatus(); }
       }).catch(function () {
         if (sw.state !== "missing") sw.state = "offline";
         if (added) swAfterChange();
-        else { renderSavedWords(); updateSwStatus(); }
+        else { renderSavedCount(); updateSwStatus(); }
       });
       sw.syncing = p;
       p.then(function () { sw.syncing = null; sw.lastSyncAt = Date.now(); });
@@ -974,14 +980,6 @@
       if (Date.now() - (sw.lastSyncAt || 0) < minGap) return Promise.resolve(false);
       return swSync();
     }
-    function swDelete(id) {
-      store.savedWords = (store.savedWords || []).filter(function (r) { return r.id !== id; });
-      delete sw.dirtyUp[id];
-      sw.dirtyDel[id] = true;
-      saveStore();
-      swSchedule();
-      swAfterChange();
-    }
     function swResetForDevice() {
       /* The local mirror was reconciled against the previous
          device_id's rows; clear it and let swSync() pull the new
@@ -991,29 +989,12 @@
       if (sw.state === "missing") sw.state = "unknown";
       saveStore();
     }
-    function renderSavedWords() {
-      var list = document.getElementById("swList");
-      if (!list || !store) return;
-      list.innerHTML = "";
-      var rows = store.savedWords || [];
-      if (!rows.length) {
-        list.innerHTML = '<p class="note" style="margin:0">Chưa có từ đã lưu nào trong cơ sở dữ liệu của app này.</p>';
-        return;
-      }
-      rows.forEach(function (r) {
-        var row = document.createElement("div");
-        row.className = "sw-row";
-        row.innerHTML = '<div class="sw-main"><span class="sw-hanzi">' + esc(r.hanzi) + "</span>" +
-          (r.pinyin ? '<span class="sw-py">' + esc(r.pinyin) + "</span>" : "") +
-          '<div class="sw-vi">' + esc(r.vi) + "</div></div>";
-        var del = document.createElement("button");
-        del.className = "sw-del";
-        del.textContent = "Xoá";
-        del.setAttribute("aria-label", "Xoá từ " + r.hanzi + " khỏi app flashcard");
-        del.addEventListener("click", function () { swDelete(r.id); });
-        row.appendChild(del);
-        list.appendChild(row);
-      });
+    function renderSavedCount() {
+      /* Settings shows only how many saved words there are; the
+         words themselves study as cards in the Đọc báo group. */
+      var el = document.getElementById("swCount");
+      if (!el || !store) return;
+      el.textContent = fmt((store.savedWords || []).length);
     }
     function updateSwStatus() {
       var el = document.getElementById("swStatus");
@@ -1419,7 +1400,7 @@
       document.getElementById("swMeaning").checked = store.nghia;
       renderLevels();
       renderStats();
-      renderSavedWords();
+      renderSavedCount();
       updateSwStatus();
       updateSyncStatus();
       showView(viewMain);
@@ -1491,6 +1472,9 @@
         b.addEventListener("click", function () {
           var k = selKey(pickerLevel, lesson);
           store.sel[k] = !store.sel[k];
+          /* An explicit toggle of the Đọc báo lesson is the one
+             deselect mergeSavedIntoVocab() respects. */
+          if (pickerLevel === SW_LEVEL && lesson === SW_LESSON) store.swOff = !store.sel[k];
           sbMarkSettings();
           saveStore();
           renderLessons();
@@ -1500,6 +1484,7 @@
     }
     function setAllLessons(on) {
       LESSONS[pickerLevel].forEach(function (lesson) { store.sel[selKey(pickerLevel, lesson)] = on; });
+      if (pickerLevel === SW_LEVEL) store.swOff = !on;
       sbMarkSettings();
       saveStore();
       renderLessons();
@@ -1650,6 +1635,7 @@
       saveStore();
       updateSyncStatus();
       sbPullMerge().then(function () {
+        mergeSavedIntoVocab();
         buildQueue();
         renderDeck(false);
         renderStats();
@@ -1739,8 +1725,14 @@
         renderDeck(false);
         /* Sync in the background: the deck is already usable from the
            local cache; merged cloud progress rebuilds it when it lands. */
-        sbPullMerge().then(function (changed) {
-          if (changed) { buildQueue(); renderDeck(false); }
+        sbPullMerge().then(function () {
+          /* The settings merge can replace store.sel wholesale,
+             dropping the Đọc báo lesson selection the first merge
+             applied; re-merge the saved words against the final
+             selection so they stay counted as study cards. */
+          mergeSavedIntoVocab();
+          buildQueue();
+          renderDeck(false);
         });
         swSync();
       })
