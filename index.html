@@ -235,7 +235,7 @@
             </section>
 
             <section class="gsection">
-              <h3>Từ đã lưu</h3>
+              <h3>Đọc báo · Từ đã lưu</h3>
               <div id="swList"></div>
               <div class="msg" id="swMsg" role="status"></div>
               <p class="note" id="swStatus">Đang kiểm tra cơ sở dữ liệu từ đã lưu…</p>
@@ -248,7 +248,7 @@
               <button class="grow" id="btnSwImport">
                 <span class="grow-label">Nhập từ đã lưu từ ô trên</span>
               </button>
-              <p class="note">Từ anh lưu ở app đọc báo nằm trên trình duyệt này; app flashcard tự chép chúng vào cơ sở dữ liệu Supabase của app flashcard (bảng flashcard_saved_words) và biến thành thẻ ôn FSRS trong nhóm “Từ đã lưu”, chấm và đồng bộ tiến độ như mọi từ khác. Xoá một từ ở đây chỉ xoá khỏi app flashcard, không đụng tới danh sách đã lưu bên app đọc báo.</p>
+              <p class="note">Từ anh lưu ở app đọc báo nằm trên trình duyệt này; app flashcard tự chép chúng vào cơ sở dữ liệu Supabase của app flashcard (bảng flashcard_saved_words) và biến thành thẻ ôn FSRS trong mục “Đọc báo” (ở phần Chọn bài học, ngang hàng với SuperChinese và Từ lớp học), chấm và đồng bộ tiến độ như mọi từ khác. Xoá một từ ở đây chỉ xoá khỏi app flashcard, không đụng tới danh sách đã lưu bên app đọc báo.</p>
             </section>
 
             <section class="gsection">
@@ -747,7 +747,7 @@
        both apps are served from the same origin, so the list is
        readable here). They are copied into THIS app's Supabase DB
        (table flashcard_saved_words, keyed by device_id) and studied
-       as a normal FSRS deck (level 8, "Từ đã lưu"); grades sync via
+       as a normal FSRS deck (level 8, "Đọc báo"); grades sync via
        the usual flashcard_progress / flashcard_reviews tables.
        store.savedWords is the local mirror, so the deck works
        offline and before the table exists.
@@ -763,6 +763,10 @@
         if (!LESSONS[wd.level]) LESSONS[wd.level] = [];
         if (LESSONS[wd.level].indexOf(wd.lesson) === -1) LESSONS[wd.level].push(wd.lesson);
       });
+      /* “Đọc báo” is a standing section like SuperChinese / Từ lớp học:
+         always listed in Chọn bài học, even before any saved word
+         has been synced in. */
+      if (!LESSONS[SW_LEVEL]) LESSONS[SW_LEVEL] = [SW_LESSON];
       LEVELS = Object.keys(LESSONS).map(Number).sort(function (a, b) { return a - b; });
       LEVELS.forEach(function (l) { LESSONS[l].sort(function (a, b) { return a - b; }); });
     }
@@ -1018,11 +1022,11 @@
     function levelName(level) {
       if (level === 0) return "Từ lớp học";
       if (level === 7) return "SuperChinese";
-      if (level === 8) return "Từ đã lưu";
+      if (level === 8) return "Đọc báo";
       return "HSK " + level;
     }
     function lessonName(level, lesson) {
-      if (level === 8) return "Từ app đọc báo";
+      if (level === 8) return "Từ đã lưu";
       if (level === 7) return "Level " + lesson;
       if (level === 0) {
         if (lesson === 1) return "09/11/2026";
@@ -1413,8 +1417,15 @@
         var b = document.createElement("button");
         b.className = "grow";
         var count = LESSONS[level].length;
+        var sub;
+        if (level === 8) {
+          var nSaved = WORDS.filter(function (wd) { return wd.level === 8; }).length;
+          sub = fmt(nSaved) + " từ";
+        } else {
+          sub = count + (level === 0 ? " buổi" : " bài");
+        }
         b.innerHTML = '<span class="grow-label">' + esc(levelName(level)) + "</span>" +
-          '<span class="grow-sub">' + count + (level === 0 ? " buổi" : " bài") + "</span>" +
+          '<span class="grow-sub">' + sub + "</span>" +
           '<svg class="chev" viewBox="0 0 9 15"><polyline points="1.5,1.5 7,7.5 1.5,13.5"/></svg>';
         b.addEventListener("click", function () { openPicker(level); });
         list.appendChild(b);
