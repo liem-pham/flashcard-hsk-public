@@ -472,8 +472,9 @@
     function defaultStore() {
       return {
         deviceId: genDeviceId(), settingsUpdatedAt: 0,
-        sel: { "0-1": true, "0-2": true, "0-3": true, "0-4": true, "0-5": true },   /* all class days selected on first run, as in the iOS app */
+        sel: { "0-1": true, "0-2": true, "0-3": true, "0-4": true, "0-5": true, "0-6": true },   /* all class days selected on first run, as in the iOS app */
         classV3: true,   /* class days 3-5 (19/11, 23/11, 26/11) default-selection applied */
+        classV4: true,   /* class day 6 (30/11) default-selection applied */
         pin: false, nghia: false,
         prog: {}, events: [], totalEvents: 0,
         savedWords: [],   /* copies of the news app's saved words, mirrored to flashcard_saved_words */
@@ -502,6 +503,17 @@
                  next Supabase settings sync instead of being overwritten. */
               store.sel["0-3"] = true; store.sel["0-4"] = true; store.sel["0-5"] = true;
               store.classV3 = true;
+              store.settingsUpdatedAt = Date.now();
+              sb.settingsDirty = true;
+              saveStore();
+            }
+            if (!store.classV4) {
+              /* One-time: class day 6 (30/11/2026) arrives selected by
+                 default; every other saved choice is untouched. Same
+                 settings-clock bump as classV3 so the merged selection
+                 wins the next Supabase settings sync. */
+              store.sel["0-6"] = true;
+              store.classV4 = true;
               store.settingsUpdatedAt = Date.now();
               sb.settingsDirty = true;
               saveStore();
@@ -1129,6 +1141,7 @@
         if (lesson === 3) return "19/11/2026";
         if (lesson === 4) return "23/11/2026";
         if (lesson === 5) return "26/11/2026";
+        if (lesson === 6) return "30/11/2026";
         return "Buổi " + lesson;
       }
       return "Bài " + lesson;
