@@ -122,6 +122,11 @@
         border-radius: 999px; padding: 5px 12px; min-height: 2.25rem; }
       .ana-btn svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 3; }
 
+      .synant { width: 100%; text-align: left; margin-top: 2px; display: flex; flex-direction: column; gap: 3px; }
+      .synant-row { font-size: 0.98rem; line-height: 1.45; }
+      .synant-label { color: var(--secondary); font-weight: 600; }
+      .synant-words { font-family: var(--zh-font); font-weight: 700; }
+
       .drag-tint { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
       .stamp { position: absolute; left: 50%; top: 42%; pointer-events: none; opacity: 0;
         transform: translate(-50%, -50%) rotate(-15deg); text-align: center;
@@ -1290,6 +1295,18 @@
       });
       return h + "</div>";
     }
+    function synAntHTML(wd) {
+      var h = "";
+      if (wd.syn && wd.syn.length) {
+        h += '<div class="synant-row"><span class="synant-label">Từ đồng nghĩa:</span> <span class="synant-words">' +
+          wd.syn.map(function (s) { return esc(s); }).join("、") + "</span></div>";
+      }
+      if (wd.ant && wd.ant.length) {
+        h += '<div class="synant-row"><span class="synant-label">Từ trái nghĩa:</span> <span class="synant-words">' +
+          wd.ant.map(function (s) { return esc(s); }).join("、") + "</span></div>";
+      }
+      return h ? '<div class="synant">' + h + "</div>" : "";
+    }
     function detailsHTML(wd) {
       var h = '<div class="details"><div class="pin-row"><span class="pinyin">' + esc(wd.pinyin) + "</span>";
       if (wd.pos) h += '<span class="pos">' + esc(wd.pos) + "</span>";
@@ -1298,6 +1315,7 @@
       h += '<div class="vi">' + esc(wd.vi) + "</div>";
       if (cardUI.analysis) h += analysisHTML(wd);
       else if (wd.exZh) h += exampleHTML(wd);
+      h += synAntHTML(wd);
       if (wd.chars && wd.chars.length) {
         h += '<button class="ana-btn" id="anaBtn">Chiết tự · Bộ thủ ' +
           '<svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></button>';
