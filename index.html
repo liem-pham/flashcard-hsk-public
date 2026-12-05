@@ -481,10 +481,11 @@
     function defaultStore() {
       return {
         deviceId: genDeviceId(), settingsUpdatedAt: 0,
-        sel: { "0-1": true, "0-2": true, "0-3": true, "0-4": true, "0-5": true, "0-6": true, "0-7": true },   /* all class days selected on first run, as in the iOS app */
+        sel: { "0-1": true, "0-2": true, "0-3": true, "0-4": true, "0-5": true, "0-6": true, "0-7": true, "0-8": true },   /* all class days selected on first run, as in the iOS app */
         classV3: true,   /* class days 3-5 (19/11, 23/11, 26/11) default-selection applied */
         classV4: true,   /* class day 6 (30/11) default-selection applied */
         classV5: true,   /* class day 7 (03/12) default-selection applied */
+        classV6: true,   /* class lesson 8 (Từ dễ nhầm) default-selection applied */
         pin: false, nghia: false,
         prog: {}, events: [], totalEvents: 0,
         savedWords: [],   /* copies of the news app's saved words, mirrored to flashcard_saved_words */
@@ -535,6 +536,17 @@
                  wins the next Supabase settings sync. */
               store.sel["0-7"] = true;
               store.classV5 = true;
+              store.settingsUpdatedAt = Date.now();
+              sb.settingsDirty = true;
+              saveStore();
+            }
+            if (!store.classV6) {
+              /* One-time: class lesson 8 (Từ dễ nhầm) arrives selected
+                 by default; every other saved choice is untouched.
+                 Same settings-clock bump as classV3 so the merged
+                 selection wins the next Supabase settings sync. */
+              store.sel["0-8"] = true;
+              store.classV6 = true;
               store.settingsUpdatedAt = Date.now();
               sb.settingsDirty = true;
               saveStore();
@@ -1164,6 +1176,7 @@
         if (lesson === 5) return "26/11/2026";
         if (lesson === 6) return "30/11/2026";
         if (lesson === 7) return "03/12/2026";
+        if (lesson === 8) return "Từ dễ nhầm";
         return "Buổi " + lesson;
       }
       return "Bài " + lesson;
