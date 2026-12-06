@@ -1,0 +1,1913 @@
+{
+ "一同": {
+  "py": "yìtóng",
+  "vi": "cùng nhau, cùng với",
+  "exZh": "我们一同去图书馆学习。",
+  "exPy": "Wǒmen yìtóng qù túshūguǎn xuéxí.",
+  "exVi": "Chúng tôi cùng nhau đến thư viện học bài."
+ },
+ "上升": {
+  "py": "shàngshēng",
+  "vi": "tăng lên, đi lên",
+  "exZh": "最近气温一直在上升。",
+  "exPy": "Zuìjìn qìwēn yìzhí zài shàngshēng.",
+  "exVi": "Dạo này nhiệt độ cứ tăng lên mãi."
+ },
+ "上演": {
+  "py": "shàngyǎn",
+  "vi": "công diễn, trình diễn",
+  "exZh": "这部电影下个月上演。",
+  "exPy": "Zhè bù diànyǐng xià gè yuè shàngyǎn.",
+  "exVi": "Bộ phim này tháng sau sẽ công chiếu."
+ },
+ "下降": {
+  "py": "xiàjiàng",
+  "vi": "giảm xuống, tụt xuống",
+  "exZh": "今年西瓜的价格下降了很多。",
+  "exPy": "Jīnnián xīguā de jiàgé xiàjiàng le hěn duō.",
+  "exVi": "Năm nay giá dưa hấu giảm rất nhiều."
+ },
+ "不一样": {
+  "py": "bùyíyàng",
+  "vi": "không giống nhau, khác nhau",
+  "exZh": "每个人的想法都不一样。",
+  "exPy": "Měi gè rén de xiǎngfǎ dōu bù yíyàng.",
+  "exVi": "Suy nghĩ của mỗi người đều khác nhau."
+ },
+ "不但": {
+  "py": "bùdàn",
+  "vi": "không những, không chỉ",
+  "exZh": "他不但会说中文，还会写汉字。",
+  "exPy": "Tā bùdàn huì shuō Zhōngwén, hái huì xiě Hànzì.",
+  "exVi": "Anh ấy không những nói được tiếng Trung mà còn viết được chữ Hán."
+ },
+ "不光": {
+  "py": "bùguāng",
+  "vi": "không chỉ, không những",
+  "exZh": "学习不光要看书，还要多练习。",
+  "exPy": "Xuéxí bùguāng yào kànshū, hái yào duō liànxí.",
+  "exVi": "Học tập không chỉ cần đọc sách mà còn phải luyện tập nhiều."
+ },
+ "不合格": {
+  "py": "bùhégé",
+  "vi": "không đạt tiêu chuẩn",
+  "exZh": "他的考试成绩不合格。",
+  "exPy": "Tā de kǎoshì chéngjì bù hégé.",
+  "exVi": "Kết quả thi của anh ấy không đạt."
+ },
+ "不好意思": {
+  "py": "bùhǎoyìsi",
+  "vi": "xin lỗi, ngại quá",
+  "exZh": "不好意思，我来晚了。",
+  "exPy": "Bù hǎoyìsi, wǒ lái wǎn le.",
+  "exVi": "Xin lỗi, tôi đến muộn rồi."
+ },
+ "不幸": {
+  "py": "bùxìng",
+  "vi": "bất hạnh, không may",
+  "exZh": "他不幸生了一场大病。",
+  "exPy": "Tā bùxìng shēng le yì chǎng dàbìng.",
+  "exVi": "Anh ấy không may mắc một trận bệnh nặng."
+ },
+ "不能": {
+  "py": "bùnéng",
+  "vi": "không thể",
+  "exZh": "这里不能吸烟。",
+  "exPy": "Zhèlǐ bùnéng xīyān.",
+  "exVi": "Ở đây không được hút thuốc."
+ },
+ "不舒服": {
+  "py": "bùshūfu",
+  "vi": "không khỏe, khó chịu",
+  "exZh": "我今天身体不舒服。",
+  "exPy": "Wǒ jīntiān shēntǐ bù shūfu.",
+  "exVi": "Hôm nay tôi thấy trong người không khỏe."
+ },
+ "不论": {
+  "py": "bùlùn",
+  "vi": "bất kể, dù",
+  "exZh": "不论天气怎么样，我们都要去。",
+  "exPy": "Bùlùn tiānqì zěnmeyàng, wǒmen dōu yào qù.",
+  "exVi": "Bất kể thời tiết thế nào, chúng tôi vẫn phải đi."
+ },
+ "丑": {
+  "py": "chǒu",
+  "vi": "xấu xí",
+  "exZh": "这件衣服太丑了，我不喜欢。",
+  "exPy": "Zhè jiàn yīfu tài chǒu le, wǒ bù xǐhuan.",
+  "exVi": "Cái áo này xấu quá, tôi không thích."
+ },
+ "丑陋": {
+  "py": "chǒulòu",
+  "vi": "xấu xí",
+  "exZh": "他觉得自己的字写得很丑陋。",
+  "exPy": "Tā juéde zìjǐ de zì xiě de hěn chǒulòu.",
+  "exVi": "Anh ấy thấy chữ mình viết rất xấu."
+ },
+ "乏味": {
+  "py": "fáwèi",
+  "vi": "nhạt nhẽo, chán ngắt",
+  "exZh": "这本书太乏味了，我看不下去。",
+  "exPy": "Zhè běn shū tài fáwèi le, wǒ kàn bù xiàqù.",
+  "exVi": "Quyển sách này nhạt nhẽo quá, tôi đọc không nổi."
+ },
+ "书信": {
+  "py": "shūxìn",
+  "vi": "thư từ",
+  "exZh": "以前人们常用书信联系。",
+  "exPy": "Yǐqián rénmen cháng yòng shūxìn liánxì.",
+  "exVi": "Ngày xưa người ta thường liên lạc bằng thư từ."
+ },
+ "买东西": {
+  "py": "mǎidōngxi",
+  "vi": "mua đồ, mua sắm",
+  "exZh": "妈妈去市场买东西了。",
+  "exPy": "Māma qù shìchǎng mǎi dōngxi le.",
+  "exVi": "Mẹ đi chợ mua đồ rồi."
+ },
+ "亏": {
+  "py": "kuī",
+  "vi": "lỗ, thiệt",
+  "exZh": "这次做生意他亏了不少钱。",
+  "exPy": "Zhè cì zuò shēngyì tā kuī le bùshǎo qián.",
+  "exVi": "Lần buôn bán này anh ấy lỗ không ít tiền."
+ },
+ "亲人": {
+  "py": "qīnrén",
+  "vi": "người thân",
+  "exZh": "过年的时候，亲人都回来了。",
+  "exPy": "Guònián de shíhou, qīnrén dōu huílái le.",
+  "exVi": "Dịp Tết, người thân đều trở về."
+ },
+ "亲属": {
+  "py": "qīnshǔ",
+  "vi": "họ hàng, thân thích",
+  "exZh": "他的亲属都住在这个城市。",
+  "exPy": "Tā de qīnshǔ dōu zhù zài zhège chéngshì.",
+  "exVi": "Họ hàng của anh ấy đều sống ở thành phố này."
+ },
+ "付钱": {
+  "py": "fùqián",
+  "vi": "trả tiền",
+  "exZh": "买完东西要记得付钱。",
+  "exPy": "Mǎi wán dōngxi yào jìde fùqián.",
+  "exVi": "Mua đồ xong nhớ trả tiền."
+ },
+ "估算": {
+  "py": "gūsuàn",
+  "vi": "ước tính",
+  "exZh": "我们先估算一下要花多少钱。",
+  "exPy": "Wǒmen xiān gūsuàn yíxià yào huā duōshao qián.",
+  "exVi": "Chúng ta ước tính trước xem tốn bao nhiêu tiền."
+ },
+ "位子": {
+  "py": "wèizi",
+  "vi": "chỗ ngồi, vị trí",
+  "exZh": "请给我留一个位子。",
+  "exPy": "Qǐng gěi wǒ liú yí gè wèizi.",
+  "exVi": "Xin giữ cho tôi một chỗ ngồi."
+ },
+ "住宅区": {
+  "py": "zhùzháiqū",
+  "vi": "khu dân cư",
+  "exZh": "这个住宅区很安静。",
+  "exPy": "Zhège zhùzháiqū hěn ānjìng.",
+  "exVi": "Khu dân cư này rất yên tĩnh."
+ },
+ "体力": {
+  "py": "tǐlì",
+  "vi": "thể lực",
+  "exZh": "爬山需要很好的体力。",
+  "exPy": "Páshān xūyào hěn hǎo de tǐlì.",
+  "exVi": "Leo núi cần thể lực rất tốt."
+ },
+ "供应": {
+  "py": "gōngyìng",
+  "vi": "cung cấp",
+  "exZh": "这家公司供应全国的蔬菜。",
+  "exPy": "Zhè jiā gōngsī gōngyìng quánguó de shūcài.",
+  "exVi": "Công ty này cung cấp rau cho cả nước."
+ },
+ "依照": {
+  "py": "yīzhào",
+  "vi": "theo, dựa theo",
+  "exZh": "请依照说明使用这台机器。",
+  "exPy": "Qǐng yīzhào shuōmíng shǐyòng zhè tái jīqì.",
+  "exVi": "Xin hãy sử dụng máy này theo hướng dẫn."
+ },
+ "信件": {
+  "py": "xìnjiàn",
+  "vi": "thư từ",
+  "exZh": "我收到了一封信件。",
+  "exPy": "Wǒ shōudào le yì fēng xìnjiàn.",
+  "exVi": "Tôi nhận được một bức thư."
+ },
+ "信任": {
+  "py": "xìnrèn",
+  "vi": "tin tưởng",
+  "exZh": "我很信任我的朋友。",
+  "exPy": "Wǒ hěn xìnrèn wǒ de péngyou.",
+  "exVi": "Tôi rất tin tưởng bạn tôi."
+ },
+ "修改": {
+  "py": "xiūgǎi",
+  "vi": "sửa đổi, chỉnh sửa",
+  "exZh": "请帮我修改一下这篇文章。",
+  "exPy": "Qǐng bāng wǒ xiūgǎi yíxià zhè piān wénzhāng.",
+  "exVi": "Xin giúp tôi sửa lại bài văn này một chút."
+ },
+ "倒退": {
+  "py": "dàotuì",
+  "vi": "thụt lùi, đi lùi",
+  "exZh": "经济不能倒退。",
+  "exPy": "Jīngjì bùnéng dàotuì.",
+  "exVi": "Kinh tế không thể thụt lùi."
+ },
+ "停止": {
+  "py": "tíngzhǐ",
+  "vi": "dừng lại",
+  "exZh": "雨终于停止了。",
+  "exPy": "Yǔ zhōngyú tíngzhǐ le.",
+  "exVi": "Mưa cuối cùng cũng tạnh rồi."
+ },
+ "傲慢": {
+  "py": "àomàn",
+  "vi": "kiêu ngạo, ngạo mạn",
+  "exZh": "他说话的态度很傲慢。",
+  "exPy": "Tā shuōhuà de tàidu hěn àomàn.",
+  "exVi": "Thái độ nói chuyện của anh ta rất kiêu ngạo."
+ },
+ "全体": {
+  "py": "quántǐ",
+  "vi": "toàn thể, tất cả",
+  "exZh": "全体学生都参加了活动。",
+  "exPy": "Quántǐ xuésheng dōu cānjiā le huódòng.",
+  "exVi": "Toàn thể học sinh đều tham gia hoạt động."
+ },
+ "兴致": {
+  "py": "xìngzhì",
+  "vi": "hứng thú",
+  "exZh": "他今天很有兴致去钓鱼。",
+  "exPy": "Tā jīntiān hěn yǒu xìngzhì qù diàoyú.",
+  "exVi": "Hôm nay anh ấy rất hứng thú đi câu cá."
+ },
+ "再次": {
+  "py": "zàicì",
+  "vi": "lại một lần nữa",
+  "exZh": "请你再次说明一下。",
+  "exPy": "Qǐng nǐ zàicì shuōmíng yíxià.",
+  "exVi": "Xin bạn giải thích lại một lần nữa."
+ },
+ "冷清": {
+  "py": "lěngqīng",
+  "vi": "vắng vẻ, hiu quạnh",
+  "exZh": "晚上这条街很冷清。",
+  "exPy": "Wǎnshang zhè tiáo jiē hěn lěngqīng.",
+  "exVi": "Buổi tối con phố này rất vắng vẻ."
+ },
+ "凄惨": {
+  "py": "qīcǎn",
+  "vi": "thê thảm, đáng thương",
+  "exZh": "他的遭遇很凄惨。",
+  "exPy": "Tā de zāoyù hěn qīcǎn.",
+  "exVi": "Hoàn cảnh của anh ấy rất thê thảm."
+ },
+ "准许": {
+  "py": "zhǔnxǔ",
+  "vi": "cho phép",
+  "exZh": "老师准许我们提前交作业。",
+  "exPy": "Lǎoshī zhǔnxǔ wǒmen tíqián jiāo zuòyè.",
+  "exVi": "Cô giáo cho phép chúng tôi nộp bài sớm."
+ },
+ "凉爽": {
+  "py": "liángshuǎng",
+  "vi": "mát mẻ",
+  "exZh": "秋天的天气很凉爽。",
+  "exPy": "Qiūtiān de tiānqì hěn liángshuǎng.",
+  "exVi": "Thời tiết mùa thu rất mát mẻ."
+ },
+ "减价": {
+  "py": "jiǎnjià",
+  "vi": "giảm giá",
+  "exZh": "这件衣服减价了。",
+  "exPy": "Zhè jiàn yīfu jiǎnjià le.",
+  "exVi": "Cái áo này đã giảm giá rồi."
+ },
+ "减小": {
+  "py": "jiǎnxiǎo",
+  "vi": "giảm bớt, thu nhỏ",
+  "exZh": "我们要减小开支。",
+  "exPy": "Wǒmen yào jiǎnxiǎo kāizhī.",
+  "exVi": "Chúng ta phải giảm bớt chi tiêu."
+ },
+ "减缓": {
+  "py": "jiǎnhuǎn",
+  "vi": "làm chậm lại, giảm nhẹ",
+  "exZh": "他减缓了走路的速度。",
+  "exPy": "Tā jiǎnhuǎn le zǒulù de sùdù.",
+  "exVi": "Anh ấy đi chậm lại."
+ },
+ "出口": {
+  "py": "chūkǒu",
+  "vi": "lối ra",
+  "exZh": "请从这个出口出去。",
+  "exPy": "Qǐng cóng zhège chūkǒu chūqù.",
+  "exVi": "Xin đi ra từ lối này."
+ },
+ "出游": {
+  "py": "chūyóu",
+  "vi": "đi chơi, đi du lịch",
+  "exZh": "春天大家喜欢出游。",
+  "exPy": "Chūntiān dàjiā xǐhuan chūyóu.",
+  "exVi": "Mùa xuân mọi người thích đi chơi."
+ },
+ "刚好": {
+  "py": "gānghǎo",
+  "vi": "vừa đúng lúc, vừa khéo",
+  "exZh": "你来得刚好，我正要找你。",
+  "exPy": "Nǐ lái de gānghǎo, wǒ zhèng yào zhǎo nǐ.",
+  "exVi": "Bạn đến vừa đúng lúc, tôi đang định tìm bạn."
+ },
+ "判定": {
+  "py": "pàndìng",
+  "vi": "phán định, kết luận",
+  "exZh": "医生判定他需要休息。",
+  "exPy": "Yīshēng pàndìng tā xūyào xiūxi.",
+  "exVi": "Bác sĩ kết luận anh ấy cần nghỉ ngơi."
+ },
+ "剩余": {
+  "py": "shèngyú",
+  "vi": "còn lại, thừa ra",
+  "exZh": "剩余的时间不多了。",
+  "exPy": "Shèngyú de shíjiān bù duō le.",
+  "exVi": "Thời gian còn lại không nhiều nữa."
+ },
+ "剪发": {
+  "py": "jiǎnfà",
+  "vi": "cắt tóc",
+  "exZh": "我昨天去剪发了。",
+  "exPy": "Wǒ zuótiān qù jiǎnfà le.",
+  "exVi": "Hôm qua tôi đi cắt tóc rồi."
+ },
+ "加重": {
+  "py": "jiāzhòng",
+  "vi": "làm nặng thêm, tăng thêm",
+  "exZh": "这样做会加重他的负担。",
+  "exPy": "Zhèyàng zuò huì jiāzhòng tā de fùdān.",
+  "exVi": "Làm như vậy sẽ làm gánh nặng của anh ấy thêm nặng."
+ },
+ "勤快": {
+  "py": "qínkuài",
+  "vi": "siêng năng, chăm chỉ",
+  "exZh": "她是个勤快的孩子。",
+  "exPy": "Tā shì gè qínkuài de háizi.",
+  "exVi": "Cô bé là một đứa trẻ siêng năng."
+ },
+ "千米": {
+  "py": "qiānmǐ",
+  "vi": "ki-lô-mét",
+  "exZh": "这条路有十千米长。",
+  "exPy": "Zhè tiáo lù yǒu shí qiānmǐ cháng.",
+  "exVi": "Con đường này dài mười ki-lô-mét."
+ },
+ "升高": {
+  "py": "shēnggāo",
+  "vi": "tăng lên, dâng lên",
+  "exZh": "温度升高了。",
+  "exPy": "Wēndù shēnggāo le.",
+  "exVi": "Nhiệt độ đã tăng lên."
+ },
+ "华语": {
+  "py": "huáyǔ",
+  "vi": "tiếng Hoa",
+  "exZh": "他会说华语。",
+  "exPy": "Tā huì shuō Huáyǔ.",
+  "exVi": "Anh ấy nói được tiếng Hoa."
+ },
+ "单词": {
+  "py": "dāncí",
+  "vi": "từ đơn",
+  "exZh": "这个单词我不认识。",
+  "exPy": "Zhège dāncí wǒ bù rènshi.",
+  "exVi": "Từ này tôi không biết."
+ },
+ "危急": {
+  "py": "wēijí",
+  "vi": "nguy cấp",
+  "exZh": "情况很危急，要马上送医院。",
+  "exPy": "Qíngkuàng hěn wēijí, yào mǎshàng sòng yīyuàn.",
+  "exVi": "Tình hình rất nguy cấp, phải đưa đi bệnh viện ngay."
+ },
+ "友善": {
+  "py": "yǒushàn",
+  "vi": "thân thiện",
+  "exZh": "他对人很友善。",
+  "exPy": "Tā duì rén hěn yǒushàn.",
+  "exVi": "Anh ấy đối với mọi người rất thân thiện."
+ },
+ "友情": {
+  "py": "yǒuqíng",
+  "vi": "tình bạn",
+  "exZh": "他们的友情很深。",
+  "exPy": "Tāmen de yǒuqíng hěn shēn.",
+  "exVi": "Tình bạn của họ rất sâu đậm."
+ },
+ "双亲": {
+  "py": "shuāngqīn",
+  "vi": "cha mẹ, song thân",
+  "exZh": "他的双亲都住在农村。",
+  "exPy": "Tā de shuāngqīn dōu zhù zài nóngcūn.",
+  "exVi": "Cha mẹ anh ấy đều sống ở nông thôn."
+ },
+ "发廊": {
+  "py": "fàláng",
+  "vi": "tiệm làm tóc",
+  "exZh": "楼下新开了一家发廊。",
+  "exPy": "Lóuxià xīn kāi le yì jiā fàláng.",
+  "exVi": "Dưới lầu mới mở một tiệm làm tóc."
+ },
+ "取得": {
+  "py": "qǔdé",
+  "vi": "đạt được, giành được",
+  "exZh": "他取得了很大的进步。",
+  "exPy": "Tā qǔdé le hěn dà de jìnbù.",
+  "exVi": "Anh ấy đã đạt được tiến bộ rất lớn."
+ },
+ "变为": {
+  "py": "biànwéi",
+  "vi": "trở thành",
+  "exZh": "水变为冰了。",
+  "exPy": "Shuǐ biànwéi bīng le.",
+  "exVi": "Nước đã biến thành băng."
+ },
+ "变成": {
+  "py": "biànchéng",
+  "vi": "trở thành, biến thành",
+  "exZh": "毛毛虫变成了蝴蝶。",
+  "exPy": "Máomaochóng biànchéng le húdié.",
+  "exVi": "Con sâu đã biến thành bướm."
+ },
+ "口试": {
+  "py": "kǒushì",
+  "vi": "thi nói, thi vấn đáp",
+  "exZh": "明天我们要参加口试。",
+  "exPy": "Míngtiān wǒmen yào cānjiā kǒushì.",
+  "exVi": "Ngày mai chúng tôi phải thi nói."
+ },
+ "只能": {
+  "py": "zhǐnéng",
+  "vi": "chỉ có thể",
+  "exZh": "我只能帮你到这里。",
+  "exPy": "Wǒ zhǐnéng bāng nǐ dào zhèlǐ.",
+  "exVi": "Tôi chỉ có thể giúp bạn đến đây thôi."
+ },
+ "叶片": {
+  "py": "yèpiàn",
+  "vi": "lá cây",
+  "exZh": "秋天叶片都变黄了。",
+  "exPy": "Qiūtiān yèpiàn dōu biàn huáng le.",
+  "exVi": "Mùa thu lá cây đều chuyển vàng."
+ },
+ "吃不消": {
+  "py": "chībùxiāo",
+  "vi": "chịu không nổi",
+  "exZh": "这么热的天气，我吃不消。",
+  "exPy": "Zhème rè de tiānqì, wǒ chī bù xiāo.",
+  "exVi": "Thời tiết nóng thế này, tôi chịu không nổi."
+ },
+ "吸烟": {
+  "py": "xīyān",
+  "vi": "hút thuốc",
+  "exZh": "吸烟对身体不好。",
+  "exPy": "Xīyān duì shēntǐ bù hǎo.",
+  "exVi": "Hút thuốc không tốt cho sức khỏe."
+ },
+ "吻合": {
+  "py": "wěnhé",
+  "vi": "khớp, phù hợp",
+  "exZh": "这个结果和我的想法很吻合。",
+  "exPy": "Zhège jiéguǒ hé wǒ de xiǎngfǎ hěn wěnhé.",
+  "exVi": "Kết quả này rất khớp với suy nghĩ của tôi."
+ },
+ "呆板": {
+  "py": "dāibǎn",
+  "vi": "cứng nhắc, khô khan",
+  "exZh": "他的教学方法很呆板。",
+  "exPy": "Tā de jiàoxué fāngfǎ hěn dāibǎn.",
+  "exVi": "Phương pháp dạy của anh ấy rất cứng nhắc."
+ },
+ "告知": {
+  "py": "gàozhī",
+  "vi": "thông báo, cho biết",
+  "exZh": "请把这个消息告知大家。",
+  "exPy": "Qǐng bǎ zhège xiāoxi gàozhī dàjiā.",
+  "exVi": "Xin thông báo tin này cho mọi người."
+ },
+ "喧闹": {
+  "py": "xuānnào",
+  "vi": "ồn ào, náo nhiệt",
+  "exZh": "市场里很喧闹。",
+  "exPy": "Shìchǎng lǐ hěn xuānnào.",
+  "exVi": "Trong chợ rất ồn ào."
+ },
+ "四周": {
+  "py": "sìzhōu",
+  "vi": "xung quanh",
+  "exZh": "房子四周都是树。",
+  "exPy": "Fángzi sìzhōu dōu shì shù.",
+  "exVi": "Xung quanh ngôi nhà đều là cây."
+ },
+ "回想": {
+  "py": "huíxiǎng",
+  "vi": "hồi tưởng, nhớ lại",
+  "exZh": "他回想起小时候的事。",
+  "exPy": "Tā huíxiǎng qǐ xiǎoshíhou de shì.",
+  "exVi": "Anh ấy nhớ lại chuyện hồi nhỏ."
+ },
+ "回绝": {
+  "py": "huíjué",
+  "vi": "từ chối",
+  "exZh": "他回绝了我的邀请。",
+  "exPy": "Tā huíjué le wǒ de yāoqǐng.",
+  "exVi": "Anh ấy đã từ chối lời mời của tôi."
+ },
+ "因特网": {
+  "py": "yīntèwǎng",
+  "vi": "Internet",
+  "exZh": "我们通过因特网学习中文。",
+  "exPy": "Wǒmen tōngguò Yīntèwǎng xuéxí Zhōngwén.",
+  "exVi": "Chúng tôi học tiếng Trung qua Internet."
+ },
+ "国语": {
+  "py": "guóyǔ",
+  "vi": "tiếng phổ thông",
+  "exZh": "他会说国语。",
+  "exPy": "Tā huì shuō Guóyǔ.",
+  "exVi": "Anh ấy nói được tiếng phổ thông."
+ },
+ "国都": {
+  "py": "guódū",
+  "vi": "thủ đô",
+  "exZh": "北京是中国的国都。",
+  "exPy": "Běijīng shì Zhōngguó de guódū.",
+  "exVi": "Bắc Kinh là thủ đô của Trung Quốc."
+ },
+ "坏处": {
+  "py": "huàichù",
+  "vi": "tác hại, chỗ hại",
+  "exZh": "吸烟有很多坏处。",
+  "exPy": "Xīyān yǒu hěn duō huàichù.",
+  "exVi": "Hút thuốc có rất nhiều tác hại."
+ },
+ "城郊": {
+  "py": "chéngjiāo",
+  "vi": "ngoại ô",
+  "exZh": "他住在城郊。",
+  "exPy": "Tā zhù zài chéngjiāo.",
+  "exVi": "Anh ấy sống ở ngoại ô."
+ },
+ "塞车": {
+  "py": "sāichē",
+  "vi": "kẹt xe",
+  "exZh": "早上常常塞车。",
+  "exPy": "Zǎoshang chángcháng sāichē.",
+  "exVi": "Buổi sáng thường hay kẹt xe."
+ },
+ "增多": {
+  "py": "zēngduō",
+  "vi": "tăng thêm",
+  "exZh": "学生的人数增多了。",
+  "exPy": "Xuésheng de rénshù zēngduō le.",
+  "exVi": "Số lượng học sinh đã tăng lên."
+ },
+ "增肥": {
+  "py": "zēngféi",
+  "vi": "tăng cân",
+  "exZh": "他太瘦了，医生让他增肥。",
+  "exPy": "Tā tài shòu le, yīshēng ràng tā zēngféi.",
+  "exVi": "Anh ấy gầy quá, bác sĩ bảo anh ấy tăng cân."
+ },
+ "处处": {
+  "py": "chùchù",
+  "vi": "khắp nơi, đâu đâu",
+  "exZh": "春天到了，处处都是花。",
+  "exPy": "Chūntiān dào le, chùchù dōu shì huā.",
+  "exVi": "Mùa xuân đến, đâu đâu cũng là hoa."
+ },
+ "复制": {
+  "py": "fùzhì",
+  "vi": "sao chép",
+  "exZh": "请把这份文件复制一份。",
+  "exPy": "Qǐng bǎ zhè fèn wénjiàn fùzhì yí fèn.",
+  "exVi": "Xin hãy sao chép tài liệu này một bản."
+ },
+ "大海": {
+  "py": "dàhǎi",
+  "vi": "biển lớn, đại dương",
+  "exZh": "大海很美。",
+  "exPy": "Dàhǎi hěn měi.",
+  "exVi": "Biển lớn rất đẹp."
+ },
+ "大胆": {
+  "py": "dàdǎn",
+  "vi": "dũng cảm, táo bạo",
+  "exZh": "他很大胆，敢一个人去旅行。",
+  "exPy": "Tā hěn dàdǎn, gǎn yí gè rén qù lǚxíng.",
+  "exVi": "Anh ấy rất dũng cảm, dám đi du lịch một mình."
+ },
+ "失意": {
+  "py": "shīyì",
+  "vi": "thất vọng, chán nản",
+  "exZh": "他最近很失意。",
+  "exPy": "Tā zuìjìn hěn shīyì.",
+  "exVi": "Dạo này anh ấy rất chán nản."
+ },
+ "夸奖": {
+  "py": "kuājiǎng",
+  "vi": "khen ngợi",
+  "exZh": "老师夸奖了他。",
+  "exPy": "Lǎoshī kuājiǎng le tā.",
+  "exVi": "Cô giáo đã khen ngợi anh ấy."
+ },
+ "奇异": {
+  "py": "qíyì",
+  "vi": "kỳ lạ",
+  "exZh": "这是一件很奇异的事。",
+  "exPy": "Zhè shì yí jiàn hěn qíyì de shì.",
+  "exVi": "Đây là một chuyện rất kỳ lạ."
+ },
+ "女子": {
+  "py": "nǚzǐ",
+  "vi": "cô gái, phụ nữ",
+  "exZh": "那位女子是我的老师。",
+  "exPy": "Nà wèi nǚzǐ shì wǒ de lǎoshī.",
+  "exVi": "Cô gái đó là giáo viên của tôi."
+ },
+ "好玩": {
+  "py": "hǎowán",
+  "vi": "vui, thú vị",
+  "exZh": "这个游戏很好玩。",
+  "exPy": "Zhège yóuxì hěn hǎowán.",
+  "exVi": "Trò chơi này rất vui."
+ },
+ "好看": {
+  "py": "hǎokàn",
+  "vi": "đẹp, xinh",
+  "exZh": "这件衣服很好看。",
+  "exPy": "Zhè jiàn yīfu hěn hǎokàn.",
+  "exVi": "Cái áo này rất đẹp."
+ },
+ "守时": {
+  "py": "shǒushí",
+  "vi": "đúng giờ",
+  "exZh": "他是个很守时的人。",
+  "exPy": "Tā shì gè hěn shǒushí de rén.",
+  "exVi": "Anh ấy là người rất đúng giờ."
+ },
+ "完好": {
+  "py": "wánhǎo",
+  "vi": "nguyên vẹn, không hư hỏng",
+  "exZh": "这个杯子还完好。",
+  "exPy": "Zhège bēizi hái wánhǎo.",
+  "exVi": "Cái cốc này vẫn còn nguyên vẹn."
+ },
+ "实例": {
+  "py": "shílì",
+  "vi": "ví dụ thực tế",
+  "exZh": "请举一个实例。",
+  "exPy": "Qǐng jǔ yí gè shílì.",
+  "exVi": "Xin hãy nêu một ví dụ thực tế."
+ },
+ "宽恕": {
+  "py": "kuānshù",
+  "vi": "tha thứ",
+  "exZh": "请宽恕我的错误。",
+  "exPy": "Qǐng kuānshù wǒ de cuòwù.",
+  "exVi": "Xin hãy tha thứ cho lỗi lầm của tôi."
+ },
+ "宽松": {
+  "py": "kuānsōng",
+  "vi": "lỏng lẻo, không nghiêm ngặt",
+  "exZh": "这里的管理很宽松。",
+  "exPy": "Zhèlǐ de guǎnlǐ hěn kuānsōng.",
+  "exVi": "Quản lý ở đây rất lỏng lẻo."
+ },
+ "寒冷": {
+  "py": "hánlěng",
+  "vi": "lạnh giá",
+  "exZh": "北方的冬天很寒冷。",
+  "exPy": "Běifāng de dōngtiān hěn hánlěng.",
+  "exVi": "Mùa đông ở phương Bắc rất lạnh."
+ },
+ "小孩": {
+  "py": "xiǎohái",
+  "vi": "trẻ con",
+  "exZh": "小孩都喜欢吃糖。",
+  "exPy": "Xiǎohái dōu xǐhuan chī táng.",
+  "exVi": "Trẻ con đều thích ăn kẹo."
+ },
+ "小孩子": {
+  "py": "xiǎoháizi",
+  "vi": "trẻ nhỏ",
+  "exZh": "小孩子要早点睡觉。",
+  "exPy": "Xiǎoháizi yào zǎodiǎn shuìjiào.",
+  "exVi": "Trẻ nhỏ phải đi ngủ sớm."
+ },
+ "就算": {
+  "py": "jiùsuàn",
+  "vi": "cho dù, dù cho",
+  "exZh": "就算下雨，我也要去。",
+  "exPy": "Jiùsuàn xiàyǔ, wǒ yě yào qù.",
+  "exVi": "Cho dù trời mưa, tôi vẫn phải đi."
+ },
+ "层面": {
+  "py": "céngmiàn",
+  "vi": "mặt, phương diện",
+  "exZh": "这个问题有很多层面。",
+  "exPy": "Zhège wèntí yǒu hěn duō céngmiàn.",
+  "exVi": "Vấn đề này có nhiều mặt."
+ },
+ "岁数": {
+  "py": "suìshu",
+  "vi": "tuổi",
+  "exZh": "他的岁数不小了。",
+  "exPy": "Tā de suìshu bù xiǎo le.",
+  "exVi": "Tuổi của ông ấy không còn nhỏ nữa."
+ },
+ "市区": {
+  "py": "shìqū",
+  "vi": "nội thành",
+  "exZh": "他住在市区。",
+  "exPy": "Tā zhù zài shìqū.",
+  "exVi": "Anh ấy sống ở nội thành."
+ },
+ "席位": {
+  "py": "xíwèi",
+  "vi": "chỗ ngồi",
+  "exZh": "请按席位坐好。",
+  "exPy": "Qǐng àn xíwèi zuò hǎo.",
+  "exVi": "Xin hãy ngồi đúng chỗ."
+ },
+ "常常": {
+  "py": "chángcháng",
+  "vi": "thường thường",
+  "exZh": "他常常去图书馆。",
+  "exPy": "Tā chángcháng qù túshūguǎn.",
+  "exVi": "Anh ấy thường đi thư viện."
+ },
+ "平淡": {
+  "py": "píngdàn",
+  "vi": "bình thường, nhạt nhẽo",
+  "exZh": "他的生活很平淡。",
+  "exPy": "Tā de shēnghuó hěn píngdàn.",
+  "exVi": "Cuộc sống của anh ấy rất bình thường."
+ },
+ "庆贺": {
+  "py": "qìnghè",
+  "vi": "chúc mừng, ăn mừng",
+  "exZh": "大家一起庆贺新年。",
+  "exPy": "Dàjiā yìqǐ qìnghè Xīnnián.",
+  "exVi": "Mọi người cùng nhau ăn mừng năm mới."
+ },
+ "底部": {
+  "py": "dǐbù",
+  "vi": "phần đáy, phía dưới",
+  "exZh": "杯子的底部破了。",
+  "exPy": "Bēizi de dǐbù pò le.",
+  "exVi": "Đáy cốc bị vỡ rồi."
+ },
+ "店员": {
+  "py": "diànyuán",
+  "vi": "nhân viên bán hàng",
+  "exZh": "店员很热情地帮助我。",
+  "exPy": "Diànyuán hěn rèqíng de bāngzhù wǒ.",
+  "exVi": "Nhân viên cửa hàng rất nhiệt tình giúp tôi."
+ },
+ "延迟": {
+  "py": "yánchí",
+  "vi": "trì hoãn, lùi lại",
+  "exZh": "因为下雨，比赛延迟了。",
+  "exPy": "Yīnwèi xiàyǔ, bǐsài yánchí le.",
+  "exVi": "Vì trời mưa, trận đấu bị hoãn lại."
+ },
+ "引发": {
+  "py": "yǐnfā",
+  "vi": "gây ra, dẫn đến",
+  "exZh": "吸烟会引发很多疾病。",
+  "exPy": "Xīyān huì yǐnfā hěn duō jíbìng.",
+  "exVi": "Hút thuốc sẽ gây ra nhiều bệnh."
+ },
+ "影印": {
+  "py": "yǐngyìn",
+  "vi": "photocopy",
+  "exZh": "请把这份文件影印一份。",
+  "exPy": "Qǐng bǎ zhè fèn wénjiàn yǐngyìn yí fèn.",
+  "exVi": "Xin hãy photocopy tài liệu này một bản."
+ },
+ "很多": {
+  "py": "hěnduō",
+  "vi": "rất nhiều",
+  "exZh": "他有很多书。",
+  "exPy": "Tā yǒu hěn duō shū.",
+  "exVi": "Anh ấy có rất nhiều sách."
+ },
+ "忧愁": {
+  "py": "yōuchóu",
+  "vi": "buồn rầu, lo lắng",
+  "exZh": "他的脸上满是忧愁。",
+  "exPy": "Tā de liǎn shàng mǎn shì yōuchóu.",
+  "exVi": "Trên mặt anh ấy đầy vẻ buồn rầu."
+ },
+ "怕是": {
+  "py": "pàshì",
+  "vi": "e rằng, có lẽ",
+  "exZh": "怕是要下雨了。",
+  "exPy": "Pàshì yào xiàyǔ le.",
+  "exVi": "E rằng sắp mưa rồi."
+ },
+ "怕羞": {
+  "py": "pàxiū",
+  "vi": "nhút nhát, e thẹn",
+  "exZh": "这个小女孩很怕羞。",
+  "exPy": "Zhège xiǎo nǚhái hěn pàxiū.",
+  "exVi": "Cô bé này rất nhút nhát."
+ },
+ "怜悯": {
+  "py": "liánmǐn",
+  "vi": "thương xót",
+  "exZh": "他很怜悯那些穷人。",
+  "exPy": "Tā hěn liánmǐn nàxiē qióngrén.",
+  "exVi": "Anh ấy rất thương xót những người nghèo đó."
+ },
+ "恰好": {
+  "py": "qiàhǎo",
+  "vi": "vừa khéo, vừa đúng",
+  "exZh": "你来得恰好，我正要出门。",
+  "exPy": "Nǐ lái de qiàhǎo, wǒ zhèng yào chūmén.",
+  "exVi": "Bạn đến vừa đúng lúc, tôi đang định ra ngoài."
+ },
+ "悲伤": {
+  "py": "bēishāng",
+  "vi": "buồn đau",
+  "exZh": "听到这个消息，他很悲伤。",
+  "exPy": "Tīngdào zhège xiāoxi, tā hěn bēishāng.",
+  "exVi": "Nghe tin này, anh ấy rất buồn."
+ },
+ "情感": {
+  "py": "qínggǎn",
+  "vi": "tình cảm",
+  "exZh": "他的情感很丰富。",
+  "exPy": "Tā de qínggǎn hěn fēngfù.",
+  "exVi": "Tình cảm của anh ấy rất phong phú."
+ },
+ "想法": {
+  "py": "xiǎngfǎ",
+  "vi": "ý nghĩ, suy nghĩ",
+  "exZh": "你的想法很好。",
+  "exPy": "Nǐ de xiǎngfǎ hěn hǎo.",
+  "exVi": "Ý nghĩ của bạn rất hay."
+ },
+ "懊悔": {
+  "py": "àohuǐ",
+  "vi": "hối hận",
+  "exZh": "他很懊悔没有早点学习。",
+  "exPy": "Tā hěn àohuǐ méiyǒu zǎodiǎn xuéxí.",
+  "exVi": "Anh ấy rất hối hận vì đã không học sớm hơn."
+ },
+ "懦弱": {
+  "py": "nuòruò",
+  "vi": "yếu đuối, hèn nhát",
+  "exZh": "他是个懦弱的人。",
+  "exPy": "Tā shì gè nuòruò de rén.",
+  "exVi": "Anh ấy là người hèn nhát."
+ },
+ "手臂": {
+  "py": "shǒubì",
+  "vi": "cánh tay",
+  "exZh": "他的手臂很长。",
+  "exPy": "Tā de shǒubì hěn cháng.",
+  "exVi": "Cánh tay của anh ấy rất dài."
+ },
+ "打搅": {
+  "py": "dǎjiǎo",
+  "vi": "làm phiền",
+  "exZh": "对不起，打搅你了。",
+  "exPy": "Duìbuqǐ, dǎjiǎo nǐ le.",
+  "exVi": "Xin lỗi, đã làm phiền bạn."
+ },
+ "技能": {
+  "py": "jìnéng",
+  "vi": "kỹ năng",
+  "exZh": "他有很多技能。",
+  "exPy": "Tā yǒu hěn duō jìnéng.",
+  "exVi": "Anh ấy có nhiều kỹ năng."
+ },
+ "抛": {
+  "py": "pāo",
+  "vi": "ném, vứt",
+  "exZh": "请把垃圾抛进垃圾桶。",
+  "exPy": "Qǐng bǎ lājī pāo jìn lājītǒng.",
+  "exVi": "Xin hãy vứt rác vào thùng rác."
+ },
+ "招募": {
+  "py": "zhāomù",
+  "vi": "tuyển dụng, chiêu mộ",
+  "exZh": "公司正在招募新员工。",
+  "exPy": "Gōngsī zhèngzài zhāomù xīn yuángōng.",
+  "exVi": "Công ty đang tuyển nhân viên mới."
+ },
+ "挫败": {
+  "py": "cuòbài",
+  "vi": "thất bại",
+  "exZh": "他不怕挫败。",
+  "exPy": "Tā bù pà cuòbài.",
+  "exVi": "Anh ấy không sợ thất bại."
+ },
+ "损害": {
+  "py": "sǔnhài",
+  "vi": "làm hại, gây hại",
+  "exZh": "吸烟会损害身体。",
+  "exPy": "Xīyān huì sǔnhài shēntǐ.",
+  "exVi": "Hút thuốc sẽ gây hại cho cơ thể."
+ },
+ "排序": {
+  "py": "páixù",
+  "vi": "sắp xếp thứ tự",
+  "exZh": "请按名字排序。",
+  "exPy": "Qǐng àn míngzi páixù.",
+  "exVi": "Xin hãy sắp xếp theo tên."
+ },
+ "接纳": {
+  "py": "jiēnà",
+  "vi": "chấp nhận, tiếp nhận",
+  "exZh": "他接纳了我的建议。",
+  "exPy": "Tā jiēnà le wǒ de jiànyì.",
+  "exVi": "Anh ấy đã chấp nhận đề nghị của tôi."
+ },
+ "推延": {
+  "py": "tuīyán",
+  "vi": "hoãn lại, lùi lại",
+  "exZh": "会议推延到下星期。",
+  "exPy": "Huìyì tuīyán dào xià xīngqī.",
+  "exVi": "Cuộc họp hoãn đến tuần sau."
+ },
+ "推断": {
+  "py": "tuīduàn",
+  "vi": "suy đoán, phán đoán",
+  "exZh": "从这些话可以推断他的意思。",
+  "exPy": "Cóng zhèxiē huà kěyǐ tuīduàn tā de yìsi.",
+  "exVi": "Từ những lời này có thể suy đoán ý của anh ấy."
+ },
+ "搭乘": {
+  "py": "dāchéng",
+  "vi": "đi (xe, tàu, máy bay)",
+  "exZh": "我们搭乘飞机去北京。",
+  "exPy": "Wǒmen dāchéng fēijī qù Běijīng.",
+  "exVi": "Chúng tôi đi máy bay đến Bắc Kinh."
+ },
+ "收费": {
+  "py": "shōufèi",
+  "vi": "thu phí, thu tiền",
+  "exZh": "这个公园收费吗？",
+  "exPy": "Zhège gōngyuán shōufèi ma?",
+  "exVi": "Công viên này có thu phí không?"
+ },
+ "改动": {
+  "py": "gǎidòng",
+  "vi": "thay đổi, sửa đổi",
+  "exZh": "这个计划不能随便改动。",
+  "exPy": "Zhège jìhuà bùnéng suíbiàn gǎidòng.",
+  "exVi": "Kế hoạch này không thể tùy tiện thay đổi."
+ },
+ "敌对": {
+  "py": "díduì",
+  "vi": "thù địch",
+  "exZh": "他们对我们没有敌对的态度。",
+  "exPy": "Tāmen duì wǒmen méiyǒu díduì de tàidu.",
+  "exVi": "Họ không có thái độ thù địch với chúng tôi."
+ },
+ "教导": {
+  "py": "jiàodǎo",
+  "vi": "dạy dỗ, giáo dục",
+  "exZh": "老师教导我们要诚实。",
+  "exPy": "Lǎoshī jiàodǎo wǒmen yào chéngshí.",
+  "exVi": "Cô giáo dạy chúng tôi phải thành thật."
+ },
+ "敬重": {
+  "py": "jìngzhòng",
+  "vi": "kính trọng",
+  "exZh": "我们都很敬重他。",
+  "exPy": "Wǒmen dōu hěn jìngzhòng tā.",
+  "exVi": "Chúng tôi đều rất kính trọng ông ấy."
+ },
+ "数目": {
+  "py": "shùmù",
+  "vi": "số lượng",
+  "exZh": "参加的人数目很多。",
+  "exPy": "Cānjiā de rén shùmù hěn duō.",
+  "exVi": "Số người tham gia rất đông."
+ },
+ "无名": {
+  "py": "wúmíng",
+  "vi": "không tên tuổi, vô danh",
+  "exZh": "他是个无名的演员。",
+  "exPy": "Tā shì gè wúmíng de yǎnyuán.",
+  "exVi": "Anh ấy là một diễn viên vô danh."
+ },
+ "无意": {
+  "py": "wúyì",
+  "vi": "vô tình, không cố ý",
+  "exZh": "我无意伤害你。",
+  "exPy": "Wǒ wúyì shānghài nǐ.",
+  "exVi": "Tôi không cố ý làm tổn thương bạn."
+ },
+ "无效": {
+  "py": "wúxiào",
+  "vi": "không có hiệu quả",
+  "exZh": "这种药对他无效。",
+  "exPy": "Zhè zhǒng yào duì tā wúxiào.",
+  "exVi": "Loại thuốc này đối với anh ấy không có hiệu quả."
+ },
+ "无礼": {
+  "py": "wúlǐ",
+  "vi": "vô lễ, bất lịch sự",
+  "exZh": "他的话很无礼。",
+  "exPy": "Tā de huà hěn wúlǐ.",
+  "exVi": "Lời nói của anh ấy rất vô lễ."
+ },
+ "无限": {
+  "py": "wúxiàn",
+  "vi": "vô hạn",
+  "exZh": "知识是无限的。",
+  "exPy": "Zhīshi shì wúxiàn de.",
+  "exVi": "Tri thức là vô hạn."
+ },
+ "时兴": {
+  "py": "shíxīng",
+  "vi": "thịnh hành, mốt",
+  "exZh": "这种衣服现在很时兴。",
+  "exPy": "Zhè zhǒng yīfu xiànzài hěn shíxīng.",
+  "exVi": "Loại quần áo này bây giờ rất thịnh hành."
+ },
+ "星期天": {
+  "py": "xīngqītiān",
+  "vi": "chủ nhật",
+  "exZh": "星期天我们不上课。",
+  "exPy": "Xīngqītiān wǒmen bù shàngkè.",
+  "exVi": "Chủ nhật chúng tôi không đi học."
+ },
+ "星期日": {
+  "py": "xīngqīrì",
+  "vi": "chủ nhật",
+  "exZh": "星期日他常常去看电影。",
+  "exPy": "Xīngqīrì tā chángcháng qù kàn diànyǐng.",
+  "exVi": "Chủ nhật anh ấy thường đi xem phim."
+ },
+ "显现": {
+  "py": "xiǎnxiàn",
+  "vi": "hiện ra, xuất hiện",
+  "exZh": "他的脸上显现出笑容。",
+  "exPy": "Tā de liǎn shàng xiǎnxiàn chū xiàoróng.",
+  "exVi": "Trên mặt anh ấy hiện ra nụ cười."
+ },
+ "暑假": {
+  "py": "shǔjià",
+  "vi": "kỳ nghỉ hè",
+  "exZh": "暑假我想去旅行。",
+  "exPy": "Shǔjià wǒ xiǎng qù lǚxíng.",
+  "exVi": "Nghỉ hè tôi muốn đi du lịch."
+ },
+ "最少": {
+  "py": "zuìshǎo",
+  "vi": "ít nhất",
+  "exZh": "你最少要带两件衣服。",
+  "exPy": "Nǐ zuìshǎo yào dài liǎng jiàn yīfu.",
+  "exVi": "Bạn ít nhất phải mang theo hai bộ quần áo."
+ },
+ "有意": {
+  "py": "yǒuyì",
+  "vi": "cố ý",
+  "exZh": "他是有意这样做的。",
+  "exPy": "Tā shì yǒuyì zhèyàng zuò de.",
+  "exVi": "Anh ấy cố ý làm như vậy."
+ },
+ "有时": {
+  "py": "yǒushí",
+  "vi": "thỉnh thoảng, đôi khi",
+  "exZh": "我有时去游泳。",
+  "exPy": "Wǒ yǒushí qù yóuyǒng.",
+  "exVi": "Thỉnh thoảng tôi đi bơi."
+ },
+ "期刊": {
+  "py": "qīkān",
+  "vi": "tạp chí định kỳ",
+  "exZh": "他常看这本期刊。",
+  "exPy": "Tā cháng kàn zhè běn qīkān.",
+  "exVi": "Anh ấy thường đọc tạp chí này."
+ },
+ "杂乱": {
+  "py": "záluàn",
+  "vi": "lộn xộn",
+  "exZh": "他的房间很杂乱。",
+  "exPy": "Tā de fángjiān hěn záluàn.",
+  "exVi": "Phòng của anh ấy rất lộn xộn."
+ },
+ "条例": {
+  "py": "tiáolì",
+  "vi": "quy định, điều lệ",
+  "exZh": "请遵守学校的条例。",
+  "exPy": "Qǐng zūnshǒu xuéxiào de tiáolì.",
+  "exVi": "Xin hãy tuân thủ quy định của trường."
+ },
+ "松弛": {
+  "py": "sōngchí",
+  "vi": "thư giãn, thả lỏng",
+  "exZh": "听音乐可以松弛心情。",
+  "exPy": "Tīng yīnyuè kěyǐ sōngchí xīnqíng.",
+  "exVi": "Nghe nhạc có thể làm thư giãn tinh thần."
+ },
+ "树叶": {
+  "py": "shùyè",
+  "vi": "lá cây",
+  "exZh": "树叶落了一地。",
+  "exPy": "Shùyè luò le yí dì.",
+  "exVi": "Lá cây rụng đầy đất."
+ },
+ "树林": {
+  "py": "shùlín",
+  "vi": "rừng cây",
+  "exZh": "山上有很大一片树林。",
+  "exPy": "Shān shàng yǒu hěn dà yí piàn shùlín.",
+  "exVi": "Trên núi có một khu rừng cây rất lớn."
+ },
+ "根基": {
+  "py": "gēnjī",
+  "vi": "nền tảng, căn bản",
+  "exZh": "数学是学习科学的根基。",
+  "exPy": "Shùxué shì xuéxí kēxué de gēnjī.",
+  "exVi": "Toán học là nền tảng để học khoa học."
+ },
+ "梦境": {
+  "py": "mèngjìng",
+  "vi": "giấc mơ, cảnh trong mơ",
+  "exZh": "这个梦境很美丽。",
+  "exPy": "Zhège mèngjìng hěn měilì.",
+  "exVi": "Giấc mơ này rất đẹp."
+ },
+ "汗水": {
+  "py": "hànshuǐ",
+  "vi": "mồ hôi",
+  "exZh": "他的脸上满是汗水。",
+  "exPy": "Tā de liǎn shàng mǎn shì hànshuǐ.",
+  "exVi": "Trên mặt anh ấy đầy mồ hôi."
+ },
+ "没意思": {
+  "py": "méiyìsi",
+  "vi": "chán, vô vị",
+  "exZh": "这个电影真没意思。",
+  "exPy": "Zhège diànyǐng zhēn méi yìsi.",
+  "exVi": "Bộ phim này thật chán."
+ },
+ "法规": {
+  "py": "fǎguī",
+  "vi": "pháp luật, quy định pháp luật",
+  "exZh": "我们要遵守法规。",
+  "exPy": "Wǒmen yào zūnshǒu fǎguī.",
+  "exVi": "Chúng ta phải tuân thủ pháp luật."
+ },
+ "流畅": {
+  "py": "liúchàng",
+  "vi": "trôi chảy",
+  "exZh": "他的中文说得很流畅。",
+  "exPy": "Tā de Zhōngwén shuō de hěn liúchàng.",
+  "exVi": "Tiếng Trung của anh ấy nói rất trôi chảy."
+ },
+ "淡": {
+  "py": "dàn",
+  "vi": "nhạt",
+  "exZh": "这碗汤太淡了。",
+  "exPy": "Zhè wǎn tāng tài dàn le.",
+  "exVi": "Bát canh này nhạt quá."
+ },
+ "添加": {
+  "py": "tiānjiā",
+  "vi": "thêm vào",
+  "exZh": "请在汤里添加一点盐。",
+  "exPy": "Qǐng zài tāng lǐ tiānjiā yìdiǎn yán.",
+  "exVi": "Xin cho thêm một chút muối vào canh."
+ },
+ "清凉": {
+  "py": "qīngliáng",
+  "vi": "mát mẻ, thanh mát",
+  "exZh": "夏天的风很清凉。",
+  "exPy": "Xiàtiān de fēng hěn qīngliáng.",
+  "exVi": "Gió mùa hè rất mát mẻ."
+ },
+ "源于": {
+  "py": "yuányú",
+  "vi": "xuất phát từ, bắt nguồn từ",
+  "exZh": "这个故事源于生活。",
+  "exPy": "Zhège gùshi yuányú shēnghuó.",
+  "exVi": "Câu chuyện này bắt nguồn từ cuộc sống."
+ },
+ "漫步": {
+  "py": "mànbù",
+  "vi": "đi dạo, tản bộ",
+  "exZh": "晚上我们去公园漫步。",
+  "exPy": "Wǎnshang wǒmen qù gōngyuán mànbù.",
+  "exVi": "Buổi tối chúng tôi đi dạo công viên."
+ },
+ "特别是": {
+  "py": "tèbiéshì",
+  "vi": "đặc biệt là",
+  "exZh": "我喜欢水果，特别是苹果。",
+  "exPy": "Wǒ xǐhuan shuǐguǒ, tèbiéshì píngguǒ.",
+  "exVi": "Tôi thích trái cây, đặc biệt là táo."
+ },
+ "特地": {
+  "py": "tèdì",
+  "vi": "cố ý, đặc biệt",
+  "exZh": "他特地来看我。",
+  "exPy": "Tā tèdì lái kàn wǒ.",
+  "exVi": "Anh ấy cố ý đến thăm tôi."
+ },
+ "猜测": {
+  "py": "cāicè",
+  "vi": "đoán",
+  "exZh": "我猜测他今天不会来。",
+  "exPy": "Wǒ cāicè tā jīntiān bù huì lái.",
+  "exVi": "Tôi đoán hôm nay anh ấy sẽ không đến."
+ },
+ "猜疑": {
+  "py": "cāiyí",
+  "vi": "nghi ngờ",
+  "exZh": "不要随便猜疑别人。",
+  "exPy": "Bùyào suíbiàn cāiyí biérén.",
+  "exVi": "Đừng tùy tiện nghi ngờ người khác."
+ },
+ "玩笑": {
+  "py": "wánxiào",
+  "vi": "đùa, trò đùa",
+  "exZh": "别开玩笑了。",
+  "exPy": "Bié kāi wánxiào le.",
+  "exVi": "Đừng đùa nữa."
+ },
+ "男性": {
+  "py": "nánxìng",
+  "vi": "nam giới",
+  "exZh": "这所学校只收男性学生。",
+  "exPy": "Zhè suǒ xuéxiào zhǐ shōu nánxìng xuésheng.",
+  "exVi": "Trường này chỉ nhận học sinh nam."
+ },
+ "留意": {
+  "py": "liúyì",
+  "vi": "chú ý, để ý",
+  "exZh": "请留意路上的车。",
+  "exPy": "Qǐng liúyì lù shàng de chē.",
+  "exVi": "Xin hãy chú ý xe trên đường."
+ },
+ "略微": {
+  "py": "lüèwēi",
+  "vi": "hơi, một chút",
+  "exZh": "他的脸略微红了。",
+  "exPy": "Tā de liǎn lüèwēi hóng le.",
+  "exVi": "Mặt anh ấy hơi đỏ lên."
+ },
+ "番茄": {
+  "py": "fānqié",
+  "vi": "cà chua",
+  "exZh": "番茄很好吃。",
+  "exPy": "Fānqié hěn hǎochī.",
+  "exVi": "Cà chua rất ngon."
+ },
+ "疑心": {
+  "py": "yíxīn",
+  "vi": "nghi ngờ, ngờ vực",
+  "exZh": "他对这件事起了疑心。",
+  "exPy": "Tā duì zhè jiàn shì qǐ le yíxīn.",
+  "exVi": "Anh ấy nảy sinh nghi ngờ về việc này."
+ },
+ "瘦身": {
+  "py": "shòushēn",
+  "vi": "giảm cân",
+  "exZh": "她正在瘦身。",
+  "exPy": "Tā zhèngzài shòushēn.",
+  "exVi": "Cô ấy đang giảm cân."
+ },
+ "益处": {
+  "py": "yìchù",
+  "vi": "lợi ích",
+  "exZh": "运动对身体有很多益处。",
+  "exPy": "Yùndòng duì shēntǐ yǒu hěn duō yìchù.",
+  "exVi": "Vận động có nhiều lợi ích cho cơ thể."
+ },
+ "相互": {
+  "py": "xiānghù",
+  "vi": "lẫn nhau",
+  "exZh": "我们要相互帮助。",
+  "exPy": "Wǒmen yào xiānghù bāngzhù.",
+  "exVi": "Chúng ta phải giúp đỡ lẫn nhau."
+ },
+ "看重": {
+  "py": "kànzhòng",
+  "vi": "coi trọng",
+  "exZh": "他很看重这份工作。",
+  "exPy": "Tā hěn kànzhòng zhè fèn gōngzuò.",
+  "exVi": "Anh ấy rất coi trọng công việc này."
+ },
+ "着陆": {
+  "py": "zhuólù",
+  "vi": "hạ cánh",
+  "exZh": "飞机安全着陆了。",
+  "exPy": "Fēijī ānquán zhuólù le.",
+  "exVi": "Máy bay đã hạ cánh an toàn."
+ },
+ "睡": {
+  "py": "shuì",
+  "vi": "ngủ",
+  "exZh": "孩子睡了。",
+  "exPy": "Háizi shuì le.",
+  "exVi": "Đứa trẻ đã ngủ rồi."
+ },
+ "知名": {
+  "py": "zhīmíng",
+  "vi": "nổi tiếng",
+  "exZh": "他是个知名的作家。",
+  "exPy": "Tā shì gè zhīmíng de zuòjiā.",
+  "exVi": "Ông ấy là một nhà văn nổi tiếng."
+ },
+ "短处": {
+  "py": "duǎnchù",
+  "vi": "điểm yếu, khuyết điểm",
+  "exZh": "每个人都有自己的短处。",
+  "exPy": "Měi gè rén dōu yǒu zìjǐ de duǎnchù.",
+  "exVi": "Mỗi người đều có điểm yếu của mình."
+ },
+ "短期": {
+  "py": "duǎnqī",
+  "vi": "ngắn hạn",
+  "exZh": "这是一个短期计划。",
+  "exPy": "Zhè shì yí gè duǎnqī jìhuà.",
+  "exVi": "Đây là một kế hoạch ngắn hạn."
+ },
+ "短消息": {
+  "py": "duǎnxiāoxi",
+  "vi": "tin nhắn",
+  "exZh": "他给我发了一条短消息。",
+  "exPy": "Tā gěi wǒ fā le yì tiáo duǎnxiāoxi.",
+  "exVi": "Anh ấy gửi cho tôi một tin nhắn."
+ },
+ "短缺": {
+  "py": "duǎnquē",
+  "vi": "thiếu, thiếu hụt",
+  "exZh": "这个地方水很短缺。",
+  "exPy": "Zhège dìfang shuǐ hěn duǎnquē.",
+  "exVi": "Nơi này nước rất thiếu."
+ },
+ "破烂": {
+  "py": "pòlàn",
+  "vi": "rách nát, cũ nát",
+  "exZh": "他穿着一件破烂的衣服。",
+  "exPy": "Tā chuānzhe yí jiàn pòlàn de yīfu.",
+  "exVi": "Anh ấy mặc một cái áo rách nát."
+ },
+ "祝愿": {
+  "py": "zhùyuàn",
+  "vi": "chúc, mong ước",
+  "exZh": "祝愿你身体健康。",
+  "exPy": "Zhùyuàn nǐ shēntǐ jiànkāng.",
+  "exVi": "Chúc bạn sức khỏe dồi dào."
+ },
+ "祝福": {
+  "py": "zhùfú",
+  "vi": "chúc phúc",
+  "exZh": "祝福你们幸福。",
+  "exPy": "Zhùfú nǐmen xìngfú.",
+  "exVi": "Chúc các bạn hạnh phúc."
+ },
+ "租户": {
+  "py": "zūhù",
+  "vi": "người thuê nhà",
+  "exZh": "租户要按时交房租。",
+  "exPy": "Zūhù yào ànshí jiāo fángzū.",
+  "exVi": "Người thuê nhà phải đóng tiền thuê đúng hạn."
+ },
+ "租用": {
+  "py": "zūyòng",
+  "vi": "thuê",
+  "exZh": "我们租用了一辆车。",
+  "exPy": "Wǒmen zūyòng le yí liàng chē.",
+  "exVi": "Chúng tôi đã thuê một chiếc xe."
+ },
+ "积攒": {
+  "py": "jīzǎn",
+  "vi": "tích góp",
+  "exZh": "他积攒了很多钱。",
+  "exPy": "Tā jīzǎn le hěn duō qián.",
+  "exVi": "Anh ấy đã tích góp rất nhiều tiền."
+ },
+ "窗子": {
+  "py": "chuāngzi",
+  "vi": "cửa sổ",
+  "exZh": "请打开窗子。",
+  "exPy": "Qǐng dǎkāi chuāngzi.",
+  "exVi": "Xin hãy mở cửa sổ."
+ },
+ "管用": {
+  "py": "guǎnyòng",
+  "vi": "có tác dụng, hiệu quả",
+  "exZh": "这个办法很管用。",
+  "exPy": "Zhège bànfǎ hěn guǎnyòng.",
+  "exVi": "Cách này rất hiệu quả."
+ },
+ "粗略": {
+  "py": "cūlüè",
+  "vi": "sơ lược, qua loa",
+  "exZh": "他粗略地看了一遍。",
+  "exPy": "Tā cūlüè de kàn le yí biàn.",
+  "exVi": "Anh ấy xem qua một lượt sơ lược."
+ },
+ "累积": {
+  "py": "lěijī",
+  "vi": "tích lũy",
+  "exZh": "知识是慢慢累积的。",
+  "exPy": "Zhīshi shì mànmàn lěijī de.",
+  "exVi": "Kiến thức được tích lũy dần dần."
+ },
+ "繁杂": {
+  "py": "fánzá",
+  "vi": "phức tạp, rườm rà",
+  "exZh": "这里的工作很繁杂。",
+  "exPy": "Zhèlǐ de gōngzuò hěn fánzá.",
+  "exVi": "Công việc ở đây rất phức tạp."
+ },
+ "细心": {
+  "py": "xìxīn",
+  "vi": "tỉ mỉ, cẩn thận",
+  "exZh": "她做事很细心。",
+  "exPy": "Tā zuòshì hěn xìxīn.",
+  "exVi": "Cô ấy làm việc rất tỉ mỉ."
+ },
+ "维修": {
+  "py": "wéixiū",
+  "vi": "sửa chữa, bảo trì",
+  "exZh": "请人来维修电脑。",
+  "exPy": "Qǐng rén lái wéixiū diànnǎo.",
+  "exVi": "Nhờ người đến sửa máy tính."
+ },
+ "编号": {
+  "py": "biānhào",
+  "vi": "số hiệu, mã số",
+  "exZh": "每个学生都有一个编号。",
+  "exPy": "Měi gè xuésheng dōu yǒu yí gè biānhào.",
+  "exVi": "Mỗi học sinh đều có một mã số."
+ },
+ "美发店": {
+  "py": "měifàdiàn",
+  "vi": "tiệm làm tóc",
+  "exZh": "这家美发店很受欢迎。",
+  "exPy": "Zhè jiā měifàdiàn hěn shòu huānyíng.",
+  "exVi": "Tiệm làm tóc này rất được ưa chuộng."
+ },
+ "而且": {
+  "py": "érqiě",
+  "vi": "hơn nữa, vả lại",
+  "exZh": "他很聪明，而且很努力。",
+  "exPy": "Tā hěn cōngming, érqiě hěn nǔlì.",
+  "exVi": "Anh ấy rất thông minh, hơn nữa còn rất chăm chỉ."
+ },
+ "聊": {
+  "py": "liáo",
+  "vi": "nói chuyện, tán gẫu",
+  "exZh": "我们聊了很久。",
+  "exPy": "Wǒmen liáo le hěn jiǔ.",
+  "exVi": "Chúng tôi nói chuyện rất lâu."
+ },
+ "职责": {
+  "py": "zhízé",
+  "vi": "trách nhiệm, nhiệm vụ",
+  "exZh": "这是我的职责。",
+  "exPy": "Zhè shì wǒ de zhízé.",
+  "exVi": "Đây là trách nhiệm của tôi."
+ },
+ "肮脏": {
+  "py": "āngzāng",
+  "vi": "bẩn thỉu",
+  "exZh": "这个地方很肮脏。",
+  "exPy": "Zhège dìfang hěn āngzāng.",
+  "exVi": "Nơi này rất bẩn thỉu."
+ },
+ "胆小": {
+  "py": "dǎnxiǎo",
+  "vi": "nhát gan",
+  "exZh": "他从小就很胆小。",
+  "exPy": "Tā cóng xiǎo jiù hěn dǎnxiǎo.",
+  "exVi": "Từ nhỏ anh ấy đã rất nhát gan."
+ },
+ "腹部": {
+  "py": "fùbù",
+  "vi": "bụng",
+  "exZh": "他腹部有点疼。",
+  "exPy": "Tā fùbù yǒudiǎn téng.",
+  "exVi": "Bụng anh ấy hơi đau."
+ },
+ "腼腆": {
+  "py": "miǎntiǎn",
+  "vi": "e thẹn, nhút nhát",
+  "exZh": "这个孩子很腼腆。",
+  "exPy": "Zhège háizi hěn miǎntiǎn.",
+  "exVi": "Đứa trẻ này rất e thẹn."
+ },
+ "臭": {
+  "py": "chòu",
+  "vi": "hôi, thối",
+  "exZh": "这双鞋很臭。",
+  "exPy": "Zhè shuāng xié hěn chòu.",
+  "exVi": "Đôi giày này rất hôi."
+ },
+ "致歉": {
+  "py": "zhìqiàn",
+  "vi": "xin lỗi",
+  "exZh": "他向大家致歉。",
+  "exPy": "Tā xiàng dàjiā zhìqiàn.",
+  "exVi": "Anh ấy xin lỗi mọi người."
+ },
+ "舍弃": {
+  "py": "shěqì",
+  "vi": "từ bỏ, vứt bỏ",
+  "exZh": "他舍弃了自己的梦想。",
+  "exPy": "Tā shěqì le zìjǐ de mèngxiǎng.",
+  "exVi": "Anh ấy đã từ bỏ ước mơ của mình."
+ },
+ "芳香": {
+  "py": "fāngxiāng",
+  "vi": "thơm ngát",
+  "exZh": "花儿散发出芳香。",
+  "exPy": "Huār sànfā chū fāngxiāng.",
+  "exVi": "Hoa tỏa hương thơm ngát."
+ },
+ "苦恼": {
+  "py": "kǔnǎo",
+  "vi": "khổ não, phiền muộn",
+  "exZh": "他最近很苦恼。",
+  "exPy": "Tā zuìjìn hěn kǔnǎo.",
+  "exVi": "Dạo này anh ấy rất phiền muộn."
+ },
+ "获胜": {
+  "py": "huòshèng",
+  "vi": "chiến thắng, giành thắng lợi",
+  "exZh": "我们队获胜了。",
+  "exPy": "Wǒmen duì huòshèng le.",
+  "exVi": "Đội chúng tôi đã chiến thắng."
+ },
+ "营业员": {
+  "py": "yíngyèyuán",
+  "vi": "nhân viên bán hàng",
+  "exZh": "营业员正在给顾客介绍商品。",
+  "exPy": "Yíngyèyuán zhèngzài gěi gùkè jièshào shāngpǐn.",
+  "exVi": "Nhân viên bán hàng đang giới thiệu hàng cho khách."
+ },
+ "薪金": {
+  "py": "xīnjīn",
+  "vi": "lương, tiền lương",
+  "exZh": "他的薪金很高。",
+  "exPy": "Tā de xīnjīn hěn gāo.",
+  "exVi": "Lương của anh ấy rất cao."
+ },
+ "表单": {
+  "py": "biǎodān",
+  "vi": "biểu mẫu, đơn",
+  "exZh": "请填写这张表单。",
+  "exPy": "Qǐng tiánxiě zhè zhāng biǎodān.",
+  "exVi": "Xin hãy điền vào biểu mẫu này."
+ },
+ "装扮": {
+  "py": "zhuāngbàn",
+  "vi": "trang điểm, ăn diện",
+  "exZh": "她今天装扮得很漂亮。",
+  "exPy": "Tā jīntiān zhuāngbàn de hěn piàoliang.",
+  "exVi": "Hôm nay cô ấy ăn diện rất đẹp."
+ },
+ "言语": {
+  "py": "yányǔ",
+  "vi": "lời nói, ngôn ngữ",
+  "exZh": "他的言语很温和。",
+  "exPy": "Tā de yányǔ hěn wēnhé.",
+  "exVi": "Lời nói của anh ấy rất ôn hòa."
+ },
+ "警员": {
+  "py": "jǐngyuán",
+  "vi": "cảnh sát",
+  "exZh": "警员正在调查这件事。",
+  "exPy": "Jǐngyuán zhèngzài diàochá zhè jiàn shì.",
+  "exVi": "Cảnh sát đang điều tra việc này."
+ },
+ "讲解": {
+  "py": "jiǎngjiě",
+  "vi": "giảng giải",
+  "exZh": "老师讲解了这道题。",
+  "exPy": "Lǎoshī jiǎngjiě le zhè dào tí.",
+  "exVi": "Cô giáo đã giảng giải bài toán này."
+ },
+ "诙谐": {
+  "py": "huīxié",
+  "vi": "hài hước",
+  "exZh": "他的话很诙谐。",
+  "exPy": "Tā de huà hěn huīxié.",
+  "exVi": "Lời nói của anh ấy rất hài hước."
+ },
+ "详尽": {
+  "py": "xiángjìn",
+  "vi": "chi tiết, đầy đủ",
+  "exZh": "请给我一个详尽的说明。",
+  "exPy": "Qǐng gěi wǒ yí gè xiángjìn de shuōmíng.",
+  "exVi": "Xin cho tôi một lời giải thích chi tiết."
+ },
+ "读书": {
+  "py": "dúshū",
+  "vi": "đọc sách",
+  "exZh": "我喜欢读书。",
+  "exPy": "Wǒ xǐhuan dúshū.",
+  "exVi": "Tôi thích đọc sách."
+ },
+ "调研": {
+  "py": "diàoyán",
+  "vi": "điều tra nghiên cứu",
+  "exZh": "他们去农村调研。",
+  "exPy": "Tāmen qù nóngcūn diàoyán.",
+  "exVi": "Họ đi nông thôn điều tra nghiên cứu."
+ },
+ "谈论": {
+  "py": "tánlùn",
+  "vi": "bàn luận, thảo luận",
+  "exZh": "大家在谈论这件事。",
+  "exPy": "Dàjiā zài tánlùn zhè jiàn shì.",
+  "exVi": "Mọi người đang bàn luận về việc này."
+ },
+ "谈话": {
+  "py": "tánhuà",
+  "vi": "nói chuyện, trò chuyện",
+  "exZh": "我们谈话了很久。",
+  "exPy": "Wǒmen tánhuà le hěn jiǔ.",
+  "exVi": "Chúng tôi trò chuyện rất lâu."
+ },
+ "货物": {
+  "py": "huòwù",
+  "vi": "hàng hóa",
+  "exZh": "这些货物要运到上海。",
+  "exPy": "Zhèxiē huòwù yào yùn dào Shànghǎi.",
+  "exVi": "Số hàng hóa này sẽ được vận chuyển đến Thượng Hải."
+ },
+ "贫穷": {
+  "py": "pínqióng",
+  "vi": "nghèo khổ",
+  "exZh": "他出生在一个贫穷的家庭。",
+  "exPy": "Tā chūshēng zài yí gè pínqióng de jiātíng.",
+  "exVi": "Anh ấy sinh ra trong một gia đình nghèo khổ."
+ },
+ "购物中心": {
+  "py": "gòuwùzhōngxīn",
+  "vi": "trung tâm mua sắm",
+  "exZh": "周末我们去购物中心。",
+  "exPy": "Zhōumò wǒmen qù gòuwùzhōngxīn.",
+  "exVi": "Cuối tuần chúng tôi đi trung tâm mua sắm."
+ },
+ "资讯": {
+  "py": "zīxùn",
+  "vi": "thông tin",
+  "exZh": "我从网上得到很多资讯。",
+  "exPy": "Wǒ cóng wǎng shàng dédào hěn duō zīxùn.",
+  "exVi": "Tôi nhận được nhiều thông tin từ trên mạng."
+ },
+ "赔": {
+  "py": "péi",
+  "vi": "lỗ, đền tiền",
+  "exZh": "这次他赔了不少钱。",
+  "exPy": "Zhè cì tā péi le bùshǎo qián.",
+  "exVi": "Lần này anh ấy lỗ không ít tiền."
+ },
+ "赶不上": {
+  "py": "gǎnbùshàng",
+  "vi": "không kịp",
+  "exZh": "快点，不然赶不上火车了。",
+  "exPy": "Kuài diǎn, bùrán gǎn bù shàng huǒchē le.",
+  "exVi": "Nhanh lên, không thì không kịp tàu nữa."
+ },
+ "起居室": {
+  "py": "qǐjūshì",
+  "vi": "phòng khách",
+  "exZh": "起居室里有一台电视。",
+  "exPy": "Qǐjūshì lǐ yǒu yì tái diànshì.",
+  "exVi": "Trong phòng khách có một cái tivi."
+ },
+ "趁便": {
+  "py": "chènbiàn",
+  "vi": "nhân tiện",
+  "exZh": "我去买东西，趁便看看他。",
+  "exPy": "Wǒ qù mǎi dōngxi, chènbiàn kànkan tā.",
+  "exVi": "Tôi đi mua đồ, nhân tiện ghé thăm anh ấy."
+ },
+ "超出": {
+  "py": "chāochū",
+  "vi": "vượt quá",
+  "exZh": "花费超出了我的预算。",
+  "exPy": "Huāfèi chāochū le wǒ de yùsuàn.",
+  "exVi": "Chi phí đã vượt quá ngân sách của tôi."
+ },
+ "越过": {
+  "py": "yuèguò",
+  "vi": "vượt qua",
+  "exZh": "他越过了一条小河。",
+  "exPy": "Tā yuèguò le yì tiáo xiǎohé.",
+  "exVi": "Anh ấy đã vượt qua một con sông nhỏ."
+ },
+ "身旁": {
+  "py": "shēnpáng",
+  "vi": "bên cạnh",
+  "exZh": "他坐在我的身旁。",
+  "exPy": "Tā zuò zài wǒ de shēnpáng.",
+  "exVi": "Anh ấy ngồi bên cạnh tôi."
+ },
+ "轻微": {
+  "py": "qīngwēi",
+  "vi": "nhẹ",
+  "exZh": "他只是轻微感冒。",
+  "exPy": "Tā zhǐshì qīngwēi gǎnmào.",
+  "exVi": "Anh ấy chỉ bị cảm nhẹ thôi."
+ },
+ "轻快": {
+  "py": "qīngkuài",
+  "vi": "nhẹ nhàng, nhanh nhẹn",
+  "exZh": "她的脚步很轻快。",
+  "exPy": "Tā de jiǎobù hěn qīngkuài.",
+  "exVi": "Bước chân của cô ấy rất nhẹ nhàng."
+ },
+ "辛劳": {
+  "py": "xīnláo",
+  "vi": "vất vả, lao khổ",
+  "exZh": "父母的辛劳我们要记得。",
+  "exPy": "Fùmǔ de xīnláo wǒmen yào jìde.",
+  "exVi": "Sự vất vả của cha mẹ chúng ta phải nhớ."
+ },
+ "达标": {
+  "py": "dábiāo",
+  "vi": "đạt chuẩn",
+  "exZh": "他的成绩达标了。",
+  "exPy": "Tā de chéngjì dábiāo le.",
+  "exVi": "Thành tích của anh ấy đã đạt chuẩn."
+ },
+ "过时": {
+  "py": "guòshí",
+  "vi": "lỗi thời",
+  "exZh": "这种衣服已经过时了。",
+  "exPy": "Zhè zhǒng yīfu yǐjīng guòshí le.",
+  "exVi": "Loại quần áo này đã lỗi thời rồi."
+ },
+ "进程": {
+  "py": "jìnchéng",
+  "vi": "tiến trình, quá trình",
+  "exZh": "事情的进程很顺利。",
+  "exPy": "Shìqing de jìnchéng hěn shùnlì.",
+  "exVi": "Tiến trình của sự việc rất thuận lợi."
+ },
+ "选购": {
+  "py": "xuǎngòu",
+  "vi": "lựa chọn mua",
+  "exZh": "我去商店选购衣服。",
+  "exPy": "Wǒ qù shāngdiàn xuǎngòu yīfu.",
+  "exVi": "Tôi đi cửa hàng lựa mua quần áo."
+ },
+ "通报": {
+  "py": "tōngbào",
+  "vi": "thông báo",
+  "exZh": "学校通报了这个消息。",
+  "exPy": "Xuéxiào tōngbào le zhège xiāoxi.",
+  "exVi": "Trường học đã thông báo tin này."
+ },
+ "那时": {
+  "py": "nàshí",
+  "vi": "lúc đó, khi ấy",
+  "exZh": "那时我还很小。",
+  "exPy": "Nàshí wǒ hái hěn xiǎo.",
+  "exVi": "Lúc đó tôi còn rất nhỏ."
+ },
+ "邮寄": {
+  "py": "yóujì",
+  "vi": "gửi qua bưu điện",
+  "exZh": "请把这封信邮寄出去。",
+  "exPy": "Qǐng bǎ zhè fēng xìn yóujì chūqù.",
+  "exVi": "Xin hãy gửi bức thư này qua bưu điện."
+ },
+ "长久": {
+  "py": "chángjiǔ",
+  "vi": "lâu dài",
+  "exZh": "我们希望友谊长久。",
+  "exPy": "Wǒmen xīwàng yǒuyì chángjiǔ.",
+  "exVi": "Chúng tôi mong tình bạn lâu dài."
+ },
+ "长处": {
+  "py": "chángchù",
+  "vi": "điểm mạnh, sở trường",
+  "exZh": "他的长处是数学。",
+  "exPy": "Tā de chángchù shì shùxué.",
+  "exVi": "Điểm mạnh của anh ấy là toán."
+ },
+ "问候": {
+  "py": "wènhòu",
+  "vi": "chào hỏi, thăm hỏi",
+  "exZh": "请向你的父母问候。",
+  "exPy": "Qǐng xiàng nǐ de fùmǔ wènhòu.",
+  "exVi": "Xin gửi lời hỏi thăm đến cha mẹ bạn."
+ },
+ "闲暇": {
+  "py": "xiánxiá",
+  "vi": "rảnh rỗi",
+  "exZh": "闲暇的时候我喜欢看书。",
+  "exPy": "Xiánxiá de shíhou wǒ xǐhuan kànshū.",
+  "exVi": "Lúc rảnh rỗi tôi thích đọc sách."
+ },
+ "闷热": {
+  "py": "mēnrè",
+  "vi": "nóng bức, oi bức",
+  "exZh": "今天天气很闷热。",
+  "exPy": "Jīntiān tiānqì hěn mēnrè.",
+  "exVi": "Hôm nay trời rất oi bức."
+ },
+ "阅历": {
+  "py": "yuèlì",
+  "vi": "kinh nghiệm sống, từng trải",
+  "exZh": "他的阅历很丰富。",
+  "exPy": "Tā de yuèlì hěn fēngfù.",
+  "exVi": "Kinh nghiệm sống của anh ấy rất phong phú."
+ },
+ "阅览": {
+  "py": "yuèlǎn",
+  "vi": "đọc (sách báo)",
+  "exZh": "我们去图书馆阅览。",
+  "exPy": "Wǒmen qù túshūguǎn yuèlǎn.",
+  "exVi": "Chúng tôi đến thư viện đọc sách."
+ },
+ "降价": {
+  "py": "jiàngjià",
+  "vi": "hạ giá",
+  "exZh": "这种手机降价了。",
+  "exPy": "Zhè zhǒng shǒujī jiàngjià le.",
+  "exVi": "Loại điện thoại này đã hạ giá rồi."
+ },
+ "陪伴": {
+  "py": "péibàn",
+  "vi": "bầu bạn, ở bên",
+  "exZh": "妈妈陪伴我长大。",
+  "exPy": "Māma péibàn wǒ zhǎngdà.",
+  "exVi": "Mẹ đã ở bên tôi lớn lên."
+ },
+ "陪同": {
+  "py": "péitóng",
+  "vi": "đi cùng, tháp tùng",
+  "exZh": "他陪同客人参观学校。",
+  "exPy": "Tā péitóng kèrén cānguān xuéxiào.",
+  "exVi": "Anh ấy đi cùng khách tham quan trường."
+ },
+ "随后": {
+  "py": "suíhòu",
+  "vi": "sau đó",
+  "exZh": "他先吃饭，随后去上班。",
+  "exPy": "Tā xiān chīfàn, suíhòu qù shàngbān.",
+  "exVi": "Anh ấy ăn cơm trước, sau đó đi làm."
+ },
+ "难看": {
+  "py": "nánkàn",
+  "vi": "xấu xí",
+  "exZh": "这件衣服太难看了。",
+  "exPy": "Zhè jiàn yīfu tài nánkàn le.",
+  "exVi": "Cái áo này xấu quá."
+ },
+ "青年": {
+  "py": "qīngnián",
+  "vi": "thanh niên",
+  "exZh": "他是个青年。",
+  "exPy": "Tā shì gè qīngnián.",
+  "exVi": "Anh ấy là một thanh niên."
+ },
+ "非正式": {
+  "py": "fēizhèngshì",
+  "vi": "không chính thức",
+  "exZh": "这是一次非正式的会面。",
+  "exPy": "Zhè shì yí cì fēizhèngshì de huìmiàn.",
+  "exVi": "Đây là một cuộc gặp không chính thức."
+ },
+ "顺畅": {
+  "py": "shùnchàng",
+  "vi": "thuận lợi, suôn sẻ",
+  "exZh": "事情进行得很顺畅。",
+  "exPy": "Shìqing jìnxíng de hěn shùnchàng.",
+  "exVi": "Mọi việc tiến hành rất suôn sẻ."
+ },
+ "预计": {
+  "py": "yùjì",
+  "vi": "dự tính, dự kiến",
+  "exZh": "预计明天会下雨。",
+  "exPy": "Yùjì míngtiān huì xiàyǔ.",
+  "exVi": "Dự kiến ngày mai trời sẽ mưa."
+ }
+}
